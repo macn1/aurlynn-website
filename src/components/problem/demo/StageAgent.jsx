@@ -60,12 +60,12 @@ function StageAgent({ reduce }) {
   const n = useMilestones(TIMES, reduce);
   const stateOf = (i) => (n > i + 1 ? "done" : n === i + 1 ? "active" : "idle");
   return <motion.div variants={shellVariants(reduce)} initial="initial" animate="animate" exit="exit" className={`${inter} absolute inset-0 pl-8`}>
-      <div className="rounded-2xl bg-[#0A0A0B] px-4 pb-2.5 pt-3">
+      <div className="rounded-2xl bg-[#0f4a33] px-4 pb-2.5 pt-3">
         <div className={`${mono} mb-1 flex items-center justify-between text-[9.5px] uppercase tracking-[0.16em] text-white/55`}>
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full" style={{ background: EMERALD }} /> AI voice agent
           </span>
-          <span>Live call</span>
+          <span className="tabular-nums">Live call · 02:13</span>
         </div>
         <Waveform reduce={reduce} />
       </div>

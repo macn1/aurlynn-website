@@ -45,7 +45,7 @@ export default function About() {
         <SectionHead eyebrow="Our distinction" title="Not a menu. Not just a response. An action." />
         <ul className="mt-12 space-y-4">
           {ladder.map(([name, steps], i) => (
-            <li key={name} className={`grid items-center gap-4 rounded-lg border p-5 sm:grid-cols-[14rem_1fr] sm:p-6 ${i === 2 ? "border-accent bg-accent/10" : "border-white/10"}`}>
+            <li key={name} className={`grid items-center gap-4 rounded-2xl border p-5 sm:grid-cols-[14rem_1fr] sm:p-6 ${i === 2 ? "border-accent bg-accent/10" : "border-white/10"}`}>
               <p className={`mono text-[11px] uppercase tracking-[0.14em] ${i === 2 ? "text-accent-light" : "text-white/50"}`}>{name}</p>
               <ol className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 {steps.map((s, n) => (
@@ -70,7 +70,7 @@ export default function About() {
             ["Conversations that complete.", "Qualify, book, follow up and update connected systems, not just answer."],
             ["People where it counts.", "Escalation to the right person when judgment or expertise is needed."],
           ].map(([t, d]) => (
-            <StaggerItem as="li" key={t} className="border-card rounded-lg p-6">
+            <StaggerItem as="li" key={t} className="border-card rounded-2xl p-6">
               <span aria-hidden className="block h-px w-10 bg-accent" />
               <p className="mt-5 font-[family-name:var(--font-sora)] text-xl font-medium leading-snug">{t}</p>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-secondary">{d}</p>

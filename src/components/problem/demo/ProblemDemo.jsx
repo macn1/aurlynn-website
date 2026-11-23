@@ -4,7 +4,10 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { StageCalls } from "./StageCalls";
 import { StageAgent } from "./StageAgent";
 import { StageResolved } from "./StageResolved";
+import { CheckSquare, Phone, PhoneMissed } from "lucide-react";
 import { ALERT, EMERALD, EMERALD_INK, STAGES, mono } from "./shared";
+
+const TAB_ICONS = [PhoneMissed, Phone, CheckSquare];
 
 const SCENES = [StageCalls, StageAgent, StageResolved];
 const ALT = "Animated demo: customer calls go unanswered, an Aurlynn AI voice agent answers and understands each request, and every request ends up resolved.";
@@ -30,7 +33,10 @@ function StageNav({ stage, reduce, onPick }) {
         boxShadow: active ? `0 0 0 4px ${i === 0 ? `${ALERT}22` : `${EMERALD}55`}` : "none",
       }}
     />
-              <span className={`${mono} text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${active ? "text-[#0A0A0B]" : "text-[#7C7C84] group-hover:text-[#0A0A0B]"}`}>{s.label}</span>
+              <span className="text-left">
+                <span className={`${mono} block text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${active ? "text-[#0A0A0B]" : "text-[#7C7C84] group-hover:text-[#0A0A0B]"}`}>{s.label}</span>
+                <span className="hidden text-[11.5px] text-[#6a6a70] lg:block">{s.sub}</span>
+              </span>
             </button>
             {i < STAGES.length - 1 && <span className="relative mx-2 h-px flex-1 overflow-hidden bg-[#0A0A0B]/10 sm:mx-3">
                 <motion.span
@@ -76,14 +82,16 @@ function ProblemDemo() {
   }, [stage, inView, reduce]);
 
   const Scene = SCENES[stage];
-  return <div ref={ref} className="rounded-[28px] border border-[#0A0A0B]/10 bg-[#FBF9F4] p-4 shadow-[0_1px_0_rgba(10,10,11,.04),0_24px_60px_-24px_rgba(10,10,11,.2)] sm:p-6">
-      <div className={`${mono} mb-4 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[#7C7C84]`}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={stage} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-            {STAGES[stage].title}
-          </motion.span>
-        </AnimatePresence>
-        <span>Illustrative</span>
+  return <div ref={ref} className="rounded-[28px] border border-white/70 bg-white/70 backdrop-blur-md p-4 shadow-[0_1px_0_rgba(10,10,11,.04),0_24px_60px_-24px_rgba(10,10,11,.2)] sm:p-6">
+      <div role="tablist" aria-label="Demo view" className="mb-4 flex gap-1.5 border-b border-[#0A0A0B]/8 pb-3 max-sm:overflow-x-auto">
+        {STAGES.map((s, i) => {
+    const Icon = TAB_ICONS[i];
+    const on = i === stage;
+    return <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setStage(i)} className={`flex flex-1 shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 ${on ? "bg-[#d5f0de] text-[#0A0A0B]" : "text-[#3d3d42] hover:bg-white"}`}>
+              <Icon size={16} strokeWidth={1.7} aria-hidden style={{ color: on ? EMERALD_INK : undefined }} />
+              {s.tab}
+            </button>;
+  })}
       </div>
 
       <div role="img" aria-label={ALT} className="relative h-[372px] sm:h-[384px]">

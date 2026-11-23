@@ -1,13 +1,13 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, LoaderCircle } from "lucide-react";
-import { EMERALD, EMERALD_INK, inter, mono, shellVariants, sora, useMilestones } from "./shared";
+import { CalendarCheck, CalendarClock, Check, Info, LoaderCircle, Package } from "lucide-react";
+import { EMERALD, EMERALD_INK, inter, shellVariants, sora, useMilestones } from "./shared";
 
 const OUTCOMES = [
-  { label: "Appointment confirmed", tag: "Booking" },
-  { label: "Pricing information provided", tag: "Pricing" },
-  { label: "Order status shared", tag: "Order" },
-  { label: "Callback scheduled", tag: "Reschedule" },
+  { label: "Appointment confirmed", tag: "Booking", sub: "Booked for tomorrow, 10:00 AM", icon: CalendarCheck },
+  { label: "Pricing information provided", tag: "Pricing", sub: "Shared service details and pricing", icon: Info },
+  { label: "Order status shared", tag: "Order", sub: "Provided real-time order update", icon: Package },
+  { label: "Callback scheduled", tag: "Reschedule", sub: "Customer will receive a call at 4:00 PM", icon: CalendarClock },
 ];
 // four completions, then the closing message
 const TIMES = [500, 1100, 1700, 2300, 2900];
@@ -20,9 +20,10 @@ function Row({ item, done, index, reduce }) {
     className="relative flex items-center gap-3 rounded-2xl border border-[#0A0A0B]/10 bg-white px-3.5 py-3"
   >
       <span className="absolute -left-[27px] top-1/2 size-2.5 -translate-y-1/2 rounded-full border-2 transition-colors duration-300" style={{ borderColor: done ? EMERALD_INK : "#D9D5CA", background: done ? EMERALD_INK : "#FBF9F4" }} />
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e8f4ec] text-[#0f6b45]"><item.icon size={17} strokeWidth={1.6} aria-hidden /></span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-snug text-[#0A0A0B]">{item.label}</span>
-        <span className={`${mono} text-[9.5px] uppercase tracking-[0.14em] text-[#7C7C84]`}>{item.tag}</span>
+        <span className="block text-[13.5px] font-medium leading-snug text-[#0A0A0B]">{item.label}</span>
+        <span className="block text-[12px] leading-snug text-[#6a6a70]">{item.sub}</span>
       </span>
       <AnimatePresence mode="wait" initial={false}>
         {done ? <motion.span

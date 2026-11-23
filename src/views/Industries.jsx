@@ -74,7 +74,14 @@ export default function Industries() {
         lead="Each industry has its own customer journey, operational friction and highest-value conversations. Aurlynn agents are configured around them, not around a generic template."
         primary={{ label: "See Aurlynn in Action", href: "/contact" }}
         secondary={{ label: "Explore Use Cases", href: "/use-cases" }}
-        visual={<ConversationToAction />}
+        visual={
+          <div className="relative">
+            <img src="/industries/automotive.webp" alt="" width={1280} height={720} className="aspect-[16/10] w-full rounded-[28px] border border-white/70 object-cover shadow-[0_30px_80px_-40px_rgba(60,40,20,0.5)]" />
+            <div className="relative -mt-20 px-3 sm:px-8">
+              <ConversationToAction />
+            </div>
+          </div>
+        }
       />
 
       <Section tone="dark">
@@ -89,7 +96,7 @@ export default function Industries() {
         <Stagger as="ul" className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {industries.map((i) => (
             <StaggerItem as="li" key={i.slug}>
-              <Link href={`/industries/${i.slug}`} className="border-card group flex h-full flex-col justify-between rounded-lg p-5">
+              <Link href={`/industries/${i.slug}`} className="border-card group flex h-full flex-col justify-between rounded-2xl p-5">
                 <span className="font-[family-name:var(--font-sora)] text-[1.02rem] font-medium leading-snug">{i.name}</span>
                 <span className="mt-8 flex items-center justify-between text-[12.5px] text-secondary">
                   {i.journey.length} steps

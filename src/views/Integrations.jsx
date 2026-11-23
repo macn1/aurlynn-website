@@ -103,11 +103,11 @@ export default function Integrations() {
           We don't list a platform until it is confirmed. If you need a specific system, tell us. Where an API or webhook is available, a connection can often be designed around it.
         </SectionHead>
         {confirmedPlatforms.length === 0 ? (
-          <p className="mt-10 max-w-xl rounded-lg border border-dashed border-border bg-white p-6 text-[0.95rem] text-secondary">No platform integrations are confirmed yet. This list will name each one as it goes live.</p>
+          <p className="mt-10 max-w-xl rounded-2xl border border-dashed border-border bg-white p-6 text-[0.95rem] text-secondary">No platform integrations are confirmed yet. This list will name each one as it goes live.</p>
         ) : (
           <Stagger as="ul" className="mt-10 grid gap-3 sm:grid-cols-3">
             {confirmedPlatforms.map((p) => (
-              <StaggerItem as="li" key={p.name} className="border-card rounded-lg p-5">
+              <StaggerItem as="li" key={p.name} className="border-card rounded-2xl p-5">
                 <Badge state="confirmed" />
                 <p className="mt-3 font-[family-name:var(--font-sora)] text-lg">{p.name}</p>
                 <p className="mt-1 text-sm text-secondary">{p.note}</p>
@@ -121,7 +121,7 @@ export default function Integrations() {
         <SectionHead eyebrow="Categories at a glance" title="What each connection does." />
         <Stagger as="ul" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {integrationCategories.map((c) => (
-            <StaggerItem as="li" key={c.id} className="border-card flex flex-col gap-3 rounded-lg p-5">
+            <StaggerItem as="li" key={c.id} className="border-card flex flex-col gap-3 rounded-2xl p-5">
               <Badge state="planned" />
               <p className="font-[family-name:var(--font-sora)] font-medium leading-snug">{c.name}</p>
               <p className="text-[13px] leading-relaxed text-secondary">{c.flow}</p>

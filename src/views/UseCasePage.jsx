@@ -54,7 +54,7 @@ export default function UseCasePage({ slug }) {
         <SectionHead eyebrow="How Aurlynn works" title="Three things happen on every call." />
         <Stagger as="ol" className="mt-12 grid gap-4 md:grid-cols-3">
           {u.how.map((h, n) => (
-            <StaggerItem as="li" key={h} className="border-card rounded-lg p-6">
+            <StaggerItem as="li" key={h} className="border-card rounded-2xl p-6">
               <span className="mono text-[11px] text-accent">0{n + 1}</span>
               <p className="mt-8 font-[family-name:var(--font-sora)] text-lg font-medium leading-snug">{h}</p>
             </StaggerItem>
@@ -86,7 +86,7 @@ export default function UseCasePage({ slug }) {
           {u.integ.map((id) => {
             const c = integrationById[id];
             return (
-              <StaggerItem as="li" key={id} className="border-card rounded-lg p-5">
+              <StaggerItem as="li" key={id} className="border-card rounded-2xl p-5">
                 <p className="font-[family-name:var(--font-sora)] text-lg font-medium">{c.name}</p>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{c.text}</p>
               </StaggerItem>
@@ -111,7 +111,7 @@ export default function UseCasePage({ slug }) {
         <SectionHead eyebrow="Outcomes" title="What teams can pursue." />
         <Stagger as="ul" className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {u.outcomes.map((o) => (
-            <StaggerItem as="li" key={o} className="border-card rounded-lg p-5">
+            <StaggerItem as="li" key={o} className="border-card rounded-2xl p-5">
               <span aria-hidden className="block h-px w-8 bg-accent" />
               <p className="mt-5 font-[family-name:var(--font-sora)] text-[1.02rem] font-medium leading-snug">{o}</p>
             </StaggerItem>

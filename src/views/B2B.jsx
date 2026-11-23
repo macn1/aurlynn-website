@@ -73,7 +73,7 @@ function Lanes() {
   return (
     <div className="mt-12 grid gap-4 lg:grid-cols-2">
       {lanes.map((l, li) => (
-        <div key={l.t} className="border-card rounded-lg p-5 sm:p-6">
+        <div key={l.t} className="border-card rounded-2xl p-5 sm:p-6">
           <p className={`mono text-[10.5px] uppercase tracking-[0.14em] ${l.dim ? "text-white/50" : "text-accent-light"}`}>{l.t}</p>
           <ol className="mt-5 space-y-3">
             {l.steps.map((s, n) => (
@@ -122,7 +122,7 @@ function Triggers() {
       </ul>
       <div className="grid content-center gap-3 sm:grid-cols-3" aria-live="polite">
         {[["Customer says", t.say], ["Aurlynn understands", t.understood], ["Business system", t.does]].map(([k, v], n) => (
-          <motion.div key={`${i}-${k}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15, duration: 0.5 }} className="border-card relative rounded-lg p-5">
+          <motion.div key={`${i}-${k}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: n * 0.15, duration: 0.5 }} className="border-card relative rounded-2xl p-5">
             <p className="mono text-[10px] uppercase tracking-[0.14em] text-accent-light">{k}</p>
             <p className="mt-3 font-[family-name:var(--font-sora)] text-lg leading-snug">{v}</p>
             {n < 2 && <ArrowRight aria-hidden size={16} className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-accent-light sm:block" />}
@@ -215,19 +215,19 @@ export default function B2B() {
       <Section tone="alt">
         <SectionHead eyebrow="Follow up and promote" title="Don't let interested prospects disappear." />
         <Stagger className="mt-12 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-          <StaggerItem className="border-card rounded-lg p-6 sm:p-8">
+          <StaggerItem className="border-card rounded-2xl p-6 sm:p-8">
             <p className="mono text-[10.5px] uppercase tracking-[0.14em] text-accent">Follow up automatically</p>
             <p className="mt-3 max-w-[48ch] text-[1.02rem] leading-relaxed">Aurlynn can execute business-defined follow-up workflows for qualified leads, missed opportunities and re-engagement campaigns.</p>
             <ol className="mt-6 grid gap-2 sm:grid-cols-3">
               {["Qualified lead, no meeting yet", "Missed opportunity", "Re-engagement campaign"].map((s, n) => (
-                <li key={s} className="rounded-md bg-background-secondary px-3.5 py-3 text-[13px]">
+                <li key={s} className="rounded-2xl bg-background-secondary px-3.5 py-3 text-[13px]">
                   <span className="mono mb-1 block text-[10px] text-accent">0{n + 1}</span>
                   {s}
                 </li>
               ))}
             </ol>
           </StaggerItem>
-          <StaggerItem className="border-card rounded-lg p-6 sm:p-8">
+          <StaggerItem className="border-card rounded-2xl p-6 sm:p-8">
             <p className="mono text-[10.5px] uppercase tracking-[0.14em] text-accent">Content promotion</p>
             <h3 className="mt-3 font-[family-name:var(--font-sora)] text-xl font-medium leading-snug">Turn opted-in audiences into conversations.</h3>
             <ul className="mt-5 flex flex-wrap gap-2">

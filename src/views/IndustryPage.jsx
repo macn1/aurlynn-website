@@ -53,12 +53,17 @@ export default function IndustryPage({ slug }) {
         primary={{ label: "See Aurlynn in Action", href: "/contact" }}
         secondary={{ label: "Explore Use Cases", href: "/use-cases" }}
         visual={
-          <ConversationCard
-            title={`${ind.ui.who} call`}
-            turns={[["caller", ind.ui.ask], ["agent", "Happy to help. Let me ask a couple of quick questions."]]}
-            actionLabel={ind.ui.fields[ind.ui.fields.length - 1].join(": ")}
-            actionDetail="→ system updated"
-          />
+          <div className="relative">
+            <img src={`/industries/${ind.slug}.webp`} alt="" width={1280} height={720} className="aspect-[16/10] w-full rounded-[28px] border border-white/70 object-cover shadow-[0_30px_80px_-40px_rgba(60,40,20,0.5)]" />
+            <div className="relative -mt-24 px-3 sm:-mt-28 sm:px-8">
+              <ConversationCard
+                title={`${ind.ui.who} call`}
+                turns={[["caller", ind.ui.ask], ["agent", "Happy to help. Let me ask a couple of quick questions."]]}
+                actionLabel={ind.ui.fields[ind.ui.fields.length - 1].join(": ")}
+                actionDetail="→ system updated"
+              />
+            </div>
+          </div>
         }
       />
 
@@ -82,7 +87,7 @@ export default function IndustryPage({ slug }) {
         <SectionHead eyebrow="Use cases" title={`Conversations Aurlynn handles in ${ind.name.toLowerCase()}.`} />
         <Stagger as="ul" className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ind.useCases.map((u, n) => (
-            <StaggerItem as="li" key={u} className={`border-card rounded-lg p-5 ${n === 0 ? "sm:col-span-2" : ""}`}>
+            <StaggerItem as="li" key={u} className={`border-card rounded-2xl p-5 ${n === 0 ? "sm:col-span-2" : ""}`}>
               <span className="mono text-[11px] text-accent">{String(n + 1).padStart(2, "0")}</span>
               <p className={`mt-6 font-[family-name:var(--font-sora)] font-medium leading-snug ${n === 0 ? "text-xl" : "text-[1.02rem]"}`}>{u}</p>
             </StaggerItem>
@@ -101,7 +106,7 @@ export default function IndustryPage({ slug }) {
         <SectionHead eyebrow="Business outcomes" title="What teams can pursue." />
         <Stagger as="ul" className="mt-12 grid gap-4 md:grid-cols-3">
           {ind.outcomes.map((o) => (
-            <StaggerItem as="li" key={o} className="border-card rounded-lg p-6">
+            <StaggerItem as="li" key={o} className="border-card rounded-2xl p-6">
               <span aria-hidden className="block h-px w-10 bg-accent" />
               <p className="mt-5 font-[family-name:var(--font-sora)] text-xl font-medium leading-snug">{o}</p>
             </StaggerItem>

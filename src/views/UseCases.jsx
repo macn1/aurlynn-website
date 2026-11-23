@@ -66,7 +66,7 @@ export default function UseCases() {
         <Stagger as="ul" className="mt-12 grid gap-3 md:grid-cols-6">
           {tier1.map((u, n) => (
             <StaggerItem as="li" key={u.slug} className={n < 2 ? "md:col-span-3" : "md:col-span-2"}>
-              <Link href={`/use-cases/${u.slug}`} className="border-card group flex h-full min-h-[13rem] flex-col justify-between rounded-lg p-6">
+              <Link href={`/use-cases/${u.slug}`} className="border-card group flex h-full min-h-[13rem] flex-col justify-between rounded-2xl p-6">
                 <span className="mono text-[10.5px] uppercase tracking-[0.14em] text-accent-light">{u.audience}</span>
                 <span>
                   <span className="block font-[family-name:var(--font-sora)] text-xl font-medium leading-snug">{u.name}</span>

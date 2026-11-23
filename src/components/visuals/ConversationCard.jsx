@@ -61,7 +61,7 @@ export function ConversationCard({ turns, title = "Live call", status = "Illustr
           ))}
         </AnimatePresence>
         {actionLabel && shown > turns.length && (
-          <motion.li initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2.5 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-[12.5px]">
+          <motion.li initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2.5 rounded-2xl border border-accent/40 bg-accent/10 px-3 py-2 text-[12.5px]">
             <span className="mono text-[10px] uppercase tracking-[0.14em] text-accent">Action</span>
             <span className="font-medium">{actionLabel}</span>
             {actionDetail && <span className="text-secondary">{actionDetail}</span>}

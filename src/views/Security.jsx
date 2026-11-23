@@ -36,7 +36,7 @@ function Controls() {
       <ul className="grid gap-2 sm:grid-cols-2">
         {controls.map((x, n) => (
           <li key={x.t}>
-            <button type="button" onClick={() => setI(n)} aria-pressed={n === i} className={`flex w-full items-center gap-3 rounded-lg border px-4 py-3.5 text-left text-[0.92rem] transition-all duration-300 ${n === i ? "border-accent bg-accent/15" : "border-white/10 hover:border-white/30"}`}>
+            <button type="button" onClick={() => setI(n)} aria-pressed={n === i} className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[0.92rem] transition-all duration-300 ${n === i ? "border-accent bg-accent/15" : "border-white/10 hover:border-white/30"}`}>
               <x.Icon size={17} aria-hidden className={n === i ? "text-accent-light" : "text-white/50"} />
               {x.t}
             </button>

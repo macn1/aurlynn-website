@@ -4,15 +4,15 @@ export const sora = "font-[family-name:var(--font-sora)] tracking-tight";
 export const inter = "font-[family-name:var(--font-inter)]";
 export const mono = "font-[family-name:var(--font-jetbrains)]";
 
-export const EMERALD = "#7CF0C6";
-export const EMERALD_INK = "#0B7A57";
+export const EMERALD = "#9be3b8";
+export const EMERALD_INK = "#0f6b45";
 export const ALERT = "#C2542D";
 
 /** Story stages. `ms` is how long each one stays on screen. */
 export const STAGES = [
-  { id: "problem", label: "Problem", title: "Inbound calls", ms: 4000 },
-  { id: "agent", label: "AI Agent", title: "Aurlynn · Live call", ms: 5000 },
-  { id: "resolved", label: "Resolved", title: "Outcomes", ms: 4000 },
+  { id: "problem", label: "Problem", sub: "Missed or unanswered calls", tab: "Incoming calls", title: "Inbound calls", ms: 4000 },
+  { id: "agent", label: "AI Agent", sub: "Handles the conversation", tab: "Live call", title: "Aurlynn · Live call", ms: 5000 },
+  { id: "resolved", label: "Resolved", sub: "Customer gets what they need", tab: "Outcomes", title: "Outcomes", ms: 4000 },
 ];
 
 /**

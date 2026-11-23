@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 
 const crumbs = [["Home", "/"], ["Contact", "/contact"]];
 
-const field = "mt-2 w-full rounded-lg border border-border bg-white px-4 py-3 text-[0.95rem] outline-none transition-colors focus:border-accent";
+const field = "mt-2 w-full rounded-2xl border border-border bg-white px-4 py-3 text-[0.95rem] outline-none transition-colors focus:border-accent";
 const label = "text-[13px] font-medium";
 
 export default function Contact() {
@@ -94,7 +94,7 @@ export default function Contact() {
                 <p className="text-[12.5px] text-secondary">This opens an email to {site.supportEmail}.</p>
               </div>
               {sent && (
-                <motion.p role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-start gap-2 rounded-lg bg-[#7CF0C6]/25 p-4 text-[0.92rem]">
+                <motion.p role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-start gap-2 rounded-2xl bg-[#7CF0C6]/25 p-4 text-[0.92rem]">
                   <Check size={16} aria-hidden className="mt-0.5 shrink-0" />
                   Your email app should open with your request ready to send. If it doesn't, write to {site.supportEmail}.
                 </motion.p>

@@ -12,7 +12,7 @@ export function RecordCard({ title = "Lead record", subtitle = "Updated from the
     <div className={`rounded-2xl border ${surface} ${className}`} role="group" aria-label={title}>
       <div className={`flex items-center justify-between border-b px-4 py-3 ${dark ? "border-white/10" : "border-border"}`}>
         <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-md bg-accent-light text-dark">
+          <span className="grid size-7 place-items-center rounded-2xl bg-accent-light text-dark">
             <Database size={13} aria-hidden />
           </span>
           <div>

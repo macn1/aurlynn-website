@@ -438,3 +438,8 @@ html.lenis body {
   .hw-in, .hw-tick { opacity: 1; transform: none; animation: none; }
   .hw-card, .hw-float, .hw-ring { animation: none; }
 }
+
+@keyframes hiw-fade {
+  from { opacity: 0; transform: translateY(0.5cqw); }
+  to { opacity: 1; transform: none; }
+}

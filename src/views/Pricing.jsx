@@ -98,7 +98,7 @@ export default function Pricing() {
         <SectionHead eyebrow="Five factors" title="What we scope with you." />
         <Stagger as="ul" className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {factors.map(([t, d], n) => (
-            <StaggerItem as="li" key={t} className="border-card rounded-lg p-5">
+            <StaggerItem as="li" key={t} className="border-card rounded-2xl p-5">
               <span className="mono text-[11px] text-accent">0{n + 1}</span>
               <p className="mt-6 font-[family-name:var(--font-sora)] font-medium leading-snug">{t}</p>
               <p className="mt-2 text-[13px] leading-relaxed text-secondary">{d}</p>

@@ -47,7 +47,7 @@ export default function FAQ() {
           </div>
           <p className="mono mt-6 text-[11px] uppercase tracking-[0.14em] text-secondary" aria-live="polite">{list.length} of {faqs.length} questions</p>
           <div className="mt-4">
-            {list.length ? <Accordion key={`${cat}-${q}`} items={list} /> : <p className="rounded-lg border border-dashed border-border p-8 text-center text-secondary">No questions match. Try another term, or ask us directly.</p>}
+            {list.length ? <Accordion key={`${cat}-${q}`} items={list} /> : <p className="rounded-2xl border border-dashed border-border p-8 text-center text-secondary">No questions match. Try another term, or ask us directly.</p>}
           </div>
         </div>
       </Section>

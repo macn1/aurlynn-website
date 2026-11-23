@@ -22,7 +22,7 @@ export function SectionHead({ eyebrow, title, children, align = "left", classNam
     <div className={`${align === "center" ? "mx-auto text-center" : ""} ${max} ${className}`}>
       {eyebrow && (
         <Reveal>
-          <p className="eyebrow-sm mb-4 !text-accent">{eyebrow}</p>
+          <p className="eyebrow-sm mb-4 flex items-center gap-3 !text-accent">{eyebrow}<span className="h-px w-8 bg-current" /></p>
         </Reveal>
       )}
       <TextReveal text={title} className="h-section" />

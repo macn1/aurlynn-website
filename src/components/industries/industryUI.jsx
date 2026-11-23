@@ -73,6 +73,108 @@ const LIVE_UI = {
     tag: "Counselling booked · Thu 3 PM",
     accent: "#3f6fa8",
     card: "APPLICANT PROFILE"
+  },
+  "bfsi": {
+    heading: "Loan enquiry",
+    caller: "D. Okafor · +1 (646) 555-0176",
+    channel: "Phone",
+    ask: "“I’d like to talk about a home loan.”",
+    reply: "“Happy to help. I’ll route you to our loans team — does Tuesday at 3 work?”",
+    fields: [
+      ["Interest", "Home loan"],
+      ["Routing", "Loans team"],
+      ["Eligibility", "Pre-check done"],
+      ["Callback", "Tue · 3:00 PM"]
+    ],
+    done: "Advisor call booked · Tue 3 PM",
+    tag: "Advisor call booked · Tue 3 PM",
+    accent: "#2f6f8f",
+    card: "LOAN ENQUIRY"
+  },
+  "insurance": {
+    heading: "Renewal reminder",
+    caller: "L. Brandt · +1 (312) 555-0164",
+    channel: "Phone",
+    ask: "“When is my car insurance renewal due?”",
+    reply: "“It renews on the 28th. I can set a reminder and book an advisor call.”",
+    fields: [
+      ["Policy", "Motor · Comprehensive"],
+      ["Renewal", "28th"],
+      ["Reminder", "Scheduled"],
+      ["Advisor", "Fri · 11:00 AM"]
+    ],
+    done: "Renewal reminder set · Fri call",
+    tag: "Renewal reminder set · Fri call",
+    accent: "#4a7f6a",
+    card: "POLICY RENEWAL"
+  },
+  "saas-technology": {
+    heading: "Demo request",
+    caller: "J. Park · +1 (628) 555-0133",
+    channel: "Phone",
+    ask: "“We’d like a demo for our support team.”",
+    reply: "“Sure — how large is the team? I can book Wednesday at 2 PM.”",
+    fields: [
+      ["Use case", "Support"],
+      ["Team", "20 agents"],
+      ["Stage", "Evaluating"],
+      ["Demo", "Wed · 2:00 PM"]
+    ],
+    done: "Demo booked · Wed 2 PM",
+    tag: "Demo booked · Wed 2 PM",
+    accent: "#6a5acd",
+    card: "DEMO LEAD"
+  },
+  "travel-hospitality": {
+    heading: "Room booking",
+    caller: "E. Laurent · +33 1 5550 0172",
+    channel: "Phone",
+    ask: "“Any rooms free on the 14th?”",
+    reply: "“Yes — a double is available for the 14th to 16th. Shall I confirm it?”",
+    fields: [
+      ["Dates", "14 – 16"],
+      ["Room", "Double · Sea view"],
+      ["Guests", "2 adults"],
+      ["Status", "Confirmed"]
+    ],
+    done: "Reservation confirmed · 14–16",
+    tag: "Reservation confirmed · 14–16",
+    accent: "#c0674a",
+    card: "RESERVATION"
+  },
+  "retail-ecommerce": {
+    heading: "Order status",
+    caller: "K. Silva · +1 (305) 555-0158",
+    channel: "Phone",
+    ask: "“Where’s my order?”",
+    reply: "“Order #4821 shipped yesterday and arrives Thursday. Anything else?”",
+    fields: [
+      ["Request", "Order status"],
+      ["Order", "#4821 · Verified"],
+      ["Carrier", "In transit"],
+      ["Outcome", "Resolved"]
+    ],
+    done: "Resolved · arrives Thursday",
+    tag: "Resolved · arrives Thursday",
+    accent: "#b8527a",
+    card: "ORDER SUPPORT"
+  },
+  "professional-services": {
+    heading: "Consultation request",
+    caller: "T. Nguyen · +1 (415) 555-0181",
+    channel: "Phone",
+    ask: "“I need help with a contract dispute.”",
+    reply: "“I’ll connect you with our commercial team — Monday at 4 PM is open.”",
+    fields: [
+      ["Matter", "Contract dispute"],
+      ["Routing", "Commercial team"],
+      ["Conflict check", "Queued"],
+      ["Consult", "Mon · 4:00 PM"]
+    ],
+    done: "Consultation booked · Mon 4 PM",
+    tag: "Consultation booked · Mon 4 PM",
+    accent: "#6b5a43",
+    card: "NEW CLIENT"
   }
 };
 let fontCache = null;

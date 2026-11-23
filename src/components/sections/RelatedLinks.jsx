@@ -12,7 +12,7 @@ export function RelatedLinks({ title = "Keep exploring", eyebrow = "Related", li
       <Stagger as="ul" className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((l) => (
           <StaggerItem as="li" key={l.href}>
-            <Link href={l.href} className="border-card group flex h-full items-start justify-between gap-4 rounded-lg p-5">
+            <Link href={l.href} className="border-card group flex h-full items-start justify-between gap-4 rounded-2xl p-5">
               <span>
                 <span className="block font-[family-name:var(--font-sora)] text-[1.02rem] font-medium">{l.label}</span>
                 {l.text && <span className="mt-1.5 block text-sm leading-relaxed text-secondary">{l.text}</span>}
