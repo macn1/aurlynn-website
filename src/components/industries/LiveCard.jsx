@@ -18,14 +18,14 @@ const CALLS = {
     done: "Test drive booked · Sat 11:00"
   },
   "real-estate": {
-    title: "Viewing request", who: "A. Rossi", via: "Phone", accent: "#2f8a86", tint: "#e6f3f1",
+    title: "Viewing request", who: "A. Rossi", via: "Phone", accent: "#111111", tint: "#efeae4",
     ask: "Is the four-bedroom villa still available? I'd like to see it.",
     reply: "Yes, it is. I can offer a private viewing on Saturday at 4 PM.",
     fields: [["Property", "Villa · 4 bed"], ["Budget", "$1.2M – $1.4M"], ["Finance", "Pre-approved"], ["Viewing", "Sat · 4:00 PM"]],
     done: "Viewing confirmed · Sat 4 PM"
   },
   healthcare: {
-    title: "Appointment request", who: "S. Patel", via: "Phone", accent: "#12a37a", tint: "#e3f5ee",
+    title: "Appointment request", who: "S. Patel", via: "Phone", accent: "#111111", tint: "#efeae4",
     ask: "I need a check-up with Dr. Lee next week, mornings if possible.",
     reply: "Dr. Lee has Tuesday at 9:30. Shall I book that for you?",
     fields: [["Service", "General check-up"], ["Clinician", "Dr. Lee"], ["Insurance", "Verified"], ["Slot", "Tue · 9:30 AM"]],
@@ -46,7 +46,7 @@ const CALLS = {
     done: "Advisor call booked · Tue 3 PM"
   },
   insurance: {
-    title: "Policy enquiry", who: "L. Brandt", via: "Phone", accent: "#4a7f6a", tint: "#e6f1ec",
+    title: "Policy enquiry", who: "L. Brandt", via: "Phone", accent: "#111111", tint: "#efeae4",
     ask: "When does my car insurance renew?",
     reply: "Your policy renews on 15 Dec. Would you like a renewal reminder?",
     fields: [["Policy", "Motor · Comprehensive"], ["Renewal", "15 Dec"], ["Reminder", "Scheduled"], ["Advisor", "Fri · 11:00 AM"]],

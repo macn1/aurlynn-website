@@ -4,8 +4,8 @@ export const sora = "font-[family-name:var(--font-sora)] tracking-tight";
 export const inter = "font-[family-name:var(--font-inter)]";
 export const mono = "font-[family-name:var(--font-jetbrains)]";
 
-export const EMERALD = "#9be3b8";
-export const EMERALD_INK = "#0f6b45";
+export const EMERALD = "#d6d1ca";
+export const EMERALD_INK = "#111111";
 export const ALERT = "#C2542D";
 
 /** Story stages. `ms` is how long each one stays on screen. */

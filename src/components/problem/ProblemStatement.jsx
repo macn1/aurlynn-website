@@ -40,9 +40,9 @@ function ProblemStatement() {
             Your customers are ready.
             <br />
             Is your{" "}
-            <span className="relative inline-block text-[#0f6b45]">
+            <span className="relative inline-block text-[#111111]">
               phone line?
-              <svg aria-hidden viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-2.5 w-full text-[#0f8f5a]">
+              <svg aria-hidden viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-2.5 w-full text-[#111111]">
                 <path d="M2 8 C 70 1, 190 1, 298 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </span>

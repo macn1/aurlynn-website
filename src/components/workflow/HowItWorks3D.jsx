@@ -15,7 +15,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 const AMBER = "#e0a56e";
 const BROWN = "#9a6a44";
 const TITANIUM = "#3b3631";
-const GREEN = "#12a37a";
+const GREEN = "#111111";
 const INK = "#0a0a0b";
 const sm = (a, b, x) => {
   const t = MathUtils.clamp((x - a) / (b - a), 0, 1);

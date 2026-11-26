@@ -87,7 +87,7 @@ function ProblemDemo() {
         {STAGES.map((s, i) => {
     const Icon = TAB_ICONS[i];
     const on = i === stage;
-    return <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setStage(i)} className={`flex flex-1 shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 ${on ? "bg-[#d5f0de] text-[#0A0A0B]" : "text-[#3d3d42] hover:bg-white"}`}>
+    return <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setStage(i)} className={`flex flex-1 shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 ${on ? "bg-[#ece7e1] text-[#0A0A0B]" : "text-[#3d3d42] hover:bg-white"}`}>
               <Icon size={16} strokeWidth={1.7} aria-hidden style={{ color: on ? EMERALD_INK : undefined }} />
               {s.tab}
             </button>;

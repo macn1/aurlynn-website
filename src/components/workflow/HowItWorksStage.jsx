@@ -99,7 +99,7 @@ function Readout({ step, motion, className = "bottom-[3%] right-[2%] w-[62%] max
             </Row>
             <Row d={240}>
               <Wave n={22} live={motion} />
-              <p className={`${mono} mt-1 text-[10px] uppercase tracking-[0.14em] text-[#12a37a]`}>Answered in 0.8 s</p>
+              <p className={`${mono} mt-1 text-[10px] uppercase tracking-[0.14em] text-[#111111]`}>Answered in 0.8 s</p>
             </Row>
           </div>}
 
@@ -138,7 +138,7 @@ function Readout({ step, motion, className = "bottom-[3%] right-[2%] w-[62%] max
             </Row>
             <ul className="space-y-1.5 text-[12px]">
               {["Check availability", "Create booking", "Send confirmation"].map((t, i) => <li key={t} className="hw-in flex items-center gap-2" style={{ animationDelay: `${350 + i * 380}ms` }}>
-                  <span className="hw-tick flex size-4 items-center justify-center rounded-full bg-[#12a37a] text-white" style={{ animationDelay: `${550 + i * 380}ms` }}>
+                  <span className="hw-tick flex size-4 items-center justify-center rounded-full bg-[#111111] text-white" style={{ animationDelay: `${550 + i * 380}ms` }}>
                     <Check aria-hidden size={10} strokeWidth={3} />
                   </span>
                   {t}
@@ -159,7 +159,7 @@ function Readout({ step, motion, className = "bottom-[3%] right-[2%] w-[62%] max
               <div className="flex items-center justify-between rounded-xl border border-[#0a0a0b]/10 px-3 py-2 text-[12px]">
                 <span className="text-[#55555c]">Human handoff</span>
                 <span className={`${mono} flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em]`}>
-                  <span className="size-1.5 rounded-full bg-[#12a37a]" />
+                  <span className="size-1.5 rounded-full bg-[#111111]" />
                   On standby
                 </span>
               </div>

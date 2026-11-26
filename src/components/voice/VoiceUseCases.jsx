@@ -88,12 +88,12 @@ function VoiceUseCases() {
   };
   return <section ref={root} id="voice" aria-labelledby="voice-heading" className="section-x bg-background py-[clamp(1.5rem,3vw,2.75rem)]">
       <div>
-        <p data-reveal className="eyebrow-sm flex items-center gap-3">Hear it live<span className="h-px w-8 bg-[#0f6b45]" /></p>
+        <p data-reveal className="eyebrow-sm flex items-center gap-3">Hear it live<span className="h-px w-8 bg-[#111111]" /></p>
         <h2 id="voice-heading" data-reveal className="display-section mt-[calc(var(--u)*1)] text-[max(1.7rem,calc(var(--u)*3.05))]">
           One platform for{" "}
-          <span className="relative inline-block text-[#0f6b45]">
+          <span className="relative inline-block text-[#111111]">
             every call.
-            <svg aria-hidden viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-2.5 w-full text-[#0f8f5a]">
+            <svg aria-hidden viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-2.5 w-full text-[#111111]">
               <path d="M2 8 C 70 1, 190 1, 298 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
             </svg>
           </span>
@@ -109,9 +109,9 @@ function VoiceUseCases() {
     const Icon = c.icon;
     const Cat = c.cat;
     const [industry, topic] = c.tag.split(" · ");
-    return <li key={c.id} data-reveal className={`flex flex-col rounded-2xl border bg-white/75 p-[max(16px,calc(var(--u)*1.5))] shadow-[0_10px_30px_-22px_rgba(60,40,20,0.35)] transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-22px_rgba(15,107,69,0.35)] ${on ? "border-[#0f6b45]/50" : "border-border/70"}`}>
+    return <li key={c.id} data-reveal className={`flex flex-col rounded-2xl border bg-white/75 p-[max(16px,calc(var(--u)*1.5))] shadow-[0_10px_30px_-22px_rgba(60,40,20,0.35)] transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-22px_rgba(17,17,17,0.35)] ${on ? "border-[#111111]/50" : "border-border/70"}`}>
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e3f1e0] text-[#0f6b45]">
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#efeae4] text-[#111111]">
                   <Icon size={22} strokeWidth={1.5} aria-hidden />
                 </span>
                 <div className="min-w-0">
@@ -126,7 +126,7 @@ function VoiceUseCases() {
       onClick={() => toggle(c.id)}
       aria-label={`${on && playing ? "Pause" : "Play"} sample call: ${c.title}`}
       aria-pressed={on && playing}
-      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full shadow-[0_6px_16px_-8px_rgba(40,30,20,0.5)] transition-colors duration-200 ${on ? "bg-[#0f4a33] text-white" : "bg-white text-foreground hover:bg-[#0f4a33] hover:text-white"}`}
+      className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full shadow-[0_6px_16px_-8px_rgba(40,30,20,0.5)] transition-colors duration-200 ${on ? "bg-[#111111] text-white" : "bg-white text-foreground hover:bg-[#111111] hover:text-white"}`}
     >
                   {on && playing ? <Pause size={14} fill="currentColor" aria-hidden /> : <Play size={16} fill="currentColor" aria-hidden className="translate-x-px" />}
                 </button>
@@ -140,7 +140,7 @@ function VoiceUseCases() {
     >
                   {shapes[n].map((h, i) => {
       const done = i / BARS < progress;
-      return <span key={i} style={{ height: `${h}%` }} className={`min-w-0 flex-1 rounded-full transition-colors duration-150 ${done ? "bg-[#0f6b45]" : "bg-[#9fcfae]"}`} />;
+      return <span key={i} style={{ height: `${h}%` }} className={`min-w-0 flex-1 rounded-full transition-colors duration-150 ${done ? "bg-[#111111]" : "bg-[#c9c3bc]"}`} />;
     })}
                 </div>
                 <span className="w-10 shrink-0 text-right font-mono text-[12px] tabular-nums text-secondary">{on ? fmt(time) : fmt(m.duration)}</span>
@@ -148,7 +148,7 @@ function VoiceUseCases() {
 
               <div className="mt-2 min-h-[2.6em] text-[max(0.75rem,calc(var(--u)*0.9))] leading-snug" aria-live="polite">
                 {cue && <p key={cue.start}>
-                    <span className={`mr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${cue.who === "a" ? "text-[#0f6b45]" : "text-muted"}`}>{cue.who === "a" ? "Aurlynn" : "Caller"}</span>
+                    <span className={`mr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${cue.who === "a" ? "text-[#111111]" : "text-muted"}`}>{cue.who === "a" ? "Aurlynn" : "Caller"}</span>
                     <span className="text-foreground/85">{cue.text}</span>
                   </p>}
               </div>
@@ -158,7 +158,7 @@ function VoiceUseCases() {
                   <Cat size={12} strokeWidth={1.8} aria-hidden className="text-[#8a6a43]" />
                   {industry}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-border/70 bg-white/70 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#3d3a36] underline decoration-[#0f6b45]/40 underline-offset-[3px]">{topic}</span>
+                <span className="inline-flex items-center rounded-full border border-border/70 bg-white/70 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#3d3a36] underline decoration-[#111111]/40 underline-offset-[3px]">{topic}</span>
               </div>
             </li>;
   })}

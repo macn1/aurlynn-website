@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Billboard } from "@react-three/drei";
 import { CanvasTexture, SRGBColorSpace } from "three";
-const GREEN = "#12a37a";
+const GREEN = "#111111";
 const LOOP = 14;
 const LIVE_UI = {
   automotive: {
@@ -37,7 +37,7 @@ const LIVE_UI = {
     ],
     done: "Viewing confirmed · Sat 4 PM",
     tag: "Viewing confirmed · Sat 4 PM",
-    accent: "#2f8a86",
+    accent: "#111111",
     card: "VIEWING LEAD"
   },
   healthcare: {
@@ -54,7 +54,7 @@ const LIVE_UI = {
     ],
     done: "Booked · reminder scheduled",
     tag: "Booked · reminder set",
-    accent: "#12a37a",
+    accent: "#111111",
     card: "PATIENT BOOKING"
   },
   education: {
@@ -105,7 +105,7 @@ const LIVE_UI = {
     ],
     done: "Renewal reminder set · Fri call",
     tag: "Renewal reminder set · Fri call",
-    accent: "#4a7f6a",
+    accent: "#111111",
     card: "POLICY RENEWAL"
   },
   "saas-technology": {
@@ -305,7 +305,7 @@ function drawLive(c, ui, time) {
   if (replyN > 0) {
     c.font = `500 25px ${F.sans}`;
     txt(c, "AURLYNN", 40, 382, `600 15px ${F.mono}`, GREEN);
-    wrapText(c, ui.reply.slice(0, replyN), 520).forEach((l, i) => txt(c, l, 40, 416 + i * 34, `500 25px ${F.sans}`, "#0a6b4f"));
+    wrapText(c, ui.reply.slice(0, replyN), 520).forEach((l, i) => txt(c, l, 40, 416 + i * 34, `500 25px ${F.sans}`, "#111111"));
   }
   const bars = 44;
   const amp = talking ? 1 : speaking ? 1 : stage === 1 ? 0.2 : 0.08;
@@ -331,14 +331,14 @@ function drawLive(c, ui, time) {
     c.globalAlpha = a;
     txt(c, k.toUpperCase(), 632, y, `600 14px ${F.mono}`, "#8f8478");
     const last = i === ui.fields.length - 1;
-    txt(c, v, 632, y + 26, `700 21px ${F.sans}`, last && stage === 3 ? "#0a8a65" : INK);
+    txt(c, v, 632, y + 26, `700 21px ${F.sans}`, last && stage === 3 ? "#111111" : INK);
     c.globalAlpha = 1;
   });
   const d = seg(ph, 10, 10.6);
   if (d > 0) {
     c.globalAlpha = d;
     rr(c, 610, 432, 316, 64, 20);
-    c.fillStyle = "#e1f4ec";
+    c.fillStyle = "#efeae4";
     c.fill();
     c.strokeStyle = GREEN;
     c.lineWidth = 2;
@@ -354,7 +354,7 @@ function drawLive(c, ui, time) {
     c.lineTo(640, 470);
     c.lineTo(650, 458);
     c.stroke();
-    txt(c, ui.done, 668, 471, `700 17px ${F.sans}`, "#0a6b4f");
+    txt(c, ui.done, 668, 471, `700 17px ${F.sans}`, "#111111");
     c.globalAlpha = 1;
   }
 }
@@ -416,7 +416,7 @@ function drawTag(ctx, industry) {
   rr(ctx, 4, 8, 632, 96, 48);
   ctx.fillStyle = "rgba(255,255,255,.94)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(18,163,122,.55)";
+  ctx.strokeStyle = "rgba(17,17,17,.55)";
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.beginPath();

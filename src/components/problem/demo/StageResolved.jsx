@@ -20,7 +20,7 @@ function Row({ item, done, index, reduce }) {
     className="relative flex items-center gap-3 rounded-2xl border border-[#0A0A0B]/10 bg-white px-3.5 py-3"
   >
       <span className="absolute -left-[27px] top-1/2 size-2.5 -translate-y-1/2 rounded-full border-2 transition-colors duration-300" style={{ borderColor: done ? EMERALD_INK : "#D9D5CA", background: done ? EMERALD_INK : "#FBF9F4" }} />
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e8f4ec] text-[#0f6b45]"><item.icon size={17} strokeWidth={1.6} aria-hidden /></span>
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#efeae4] text-[#111111]"><item.icon size={17} strokeWidth={1.6} aria-hidden /></span>
       <span className="min-w-0 flex-1">
         <span className="block text-[13.5px] font-medium leading-snug text-[#0A0A0B]">{item.label}</span>
         <span className="block text-[12px] leading-snug text-[#6a6a70]">{item.sub}</span>
@@ -31,7 +31,7 @@ function Row({ item, done, index, reduce }) {
     initial={reduce ? false : { opacity: 0, scale: 0.8 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ type: "spring", stiffness: 420, damping: 22 }}
-    className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-[#064E3B]"
+    className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-[#111111]"
     style={{ background: EMERALD }}
   >
             <Check size={12} strokeWidth={3} aria-hidden /> Completed

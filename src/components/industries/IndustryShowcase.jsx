@@ -99,7 +99,7 @@ function IndustryShowcase() {
     >
                     {on && <motion.span
       layoutId="industry-pill"
-      className="absolute inset-0 rounded-full bg-[#0f4a33] shadow-[0_8px_22px_-8px_rgba(15,74,51,0.7)]"
+      className="absolute inset-0 rounded-full bg-[#111111] shadow-[0_8px_22px_-8px_rgba(17,17,17,0.7)]"
       transition={{ type: "spring", stiffness: 380, damping: 34 }}
     />}
                     <Icon size={17} strokeWidth={1.5} aria-hidden className="relative shrink-0" />
@@ -117,9 +117,9 @@ function IndustryShowcase() {
               <h2 id="industries-heading" data-reveal className="display-section text-[max(1.7rem,calc(var(--u)*3.05))] leading-[1.02]">
                 Built for real
                 <br />
-                <span className="relative inline-block text-[#0f4a33]">
+                <span className="relative inline-block text-[#111111]">
                   business conversations.
-                  <svg aria-hidden viewBox="0 0 400 14" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-2.5 w-[84%] text-[#8fc58f]">
+                  <svg aria-hidden viewBox="0 0 400 14" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-2.5 w-[84%] text-[#a09b95]">
                     <path d="M2 9 C 90 2, 210 2, 398 6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                   </svg>
                 </span>
@@ -142,7 +142,7 @@ function IndustryShowcase() {
 
             <div id="industry-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`} className="relative z-10 mt-[calc(var(--u)*3.4)] max-w-[calc(var(--u)*38)]">
               <div className="flex items-center gap-[calc(var(--u)*1.4)]">
-                <span className="inline-flex size-[calc(var(--u)*3.2)] min-h-10 min-w-10 items-center justify-center rounded-xl bg-[#e3f1e0] text-[#0f4a33]">
+                <span className="inline-flex size-[calc(var(--u)*3.2)] min-h-10 min-w-10 items-center justify-center rounded-xl bg-[#efeae4] text-[#111111]">
                   <CurrentIcon size={20} strokeWidth={1.5} aria-hidden />
                 </span>
                 <p className="eyebrow-sm text-[max(0.58rem,calc(var(--u)*0.7))] text-secondary">{current.label}</p>
@@ -171,7 +171,7 @@ function IndustryShowcase() {
               </div>
               <Link
     href={current.href}
-    className="group mt-[calc(var(--u)*2.6)] inline-flex items-center gap-2 rounded-full bg-[#0f4a33] px-6 py-3 text-[max(0.8rem,calc(var(--u)*1.1))] text-white shadow-[0_14px_30px_-12px_rgba(15,74,51,0.7)] transition-transform hover:-translate-y-0.5"
+    className="group mt-[calc(var(--u)*2.6)] inline-flex items-center gap-2 rounded-full bg-[#111111] px-6 py-3 text-[max(0.8rem,calc(var(--u)*1.1))] text-white shadow-[0_14px_30px_-12px_rgba(17,17,17,0.7)] transition-transform hover:-translate-y-0.5"
   >
                 Explore {current.label}
                 <ArrowRight size={15} aria-hidden className="transition-transform duration-250 group-hover:translate-x-0.5" />
