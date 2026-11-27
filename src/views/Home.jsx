@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/hero/HeroSection";
 const ProblemStatement = dynamic(() => import("@/components/problem/ProblemStatement").then((m) => m.ProblemStatement));
 const WorkflowSection = dynamic(() => import("@/components/workflow/WorkflowSection").then((m) => m.WorkflowSection));
-const VoiceUseCases = dynamic(() => import("@/components/voice/VoiceUseCases").then((m) => m.VoiceUseCases));
 const IndustryShowcase = dynamic(() => import("@/components/industries/IndustryShowcase").then((m) => m.IndustryShowcase));
 const IntegrationSection = dynamic(() => import("@/components/integrations/IntegrationSection").then((m) => m.IntegrationSection));
 const FinalCTA = dynamic(() => import("@/components/cta/FinalCTA").then((m) => m.FinalCTA));
@@ -15,7 +14,6 @@ function Home() {
       <HeroSection />
       <ProblemStatement />
       <WorkflowSection />
-      <VoiceUseCases />
       <IndustryShowcase />
       <IntegrationSection />
       <FinalCTA />

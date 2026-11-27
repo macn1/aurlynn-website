@@ -4,7 +4,6 @@ import { ArrowUpRight, AudioLines, ChevronLeft, ChevronRight, LoaderCircle } fro
 import { Link } from "@/components/ui/Link";
 import { lazyClient } from "@/lib/lazy";
 import { getTier, useTier } from "@/lib/quality";
-import { gsap, ScrollTrigger } from "@/lib/animation/gsap";
 
 const loadScene = () => import("./CallScene3D");
 const CallScene3D = lazyClient(loadScene);
@@ -212,15 +211,12 @@ function StaticProps() {
 
 function WorkflowSection() {
   const root = useRef(null);
-  const stRef = useRef(null);
   const stepRef = useRef(0);
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
-  const [scrollDriven, setScrollDriven] = useState(false);
-  const [paused, setPaused] = useState(false);
   const { tier, reduced, enable3D } = useEnv();
 
   const show = useCallback((i) => {
@@ -229,47 +225,7 @@ function WorkflowSection() {
     setStep(i);
   }, []);
 
-  const go = useCallback(
-    (i) => {
-      const st = stRef.current;
-      if (st) {
-        // scroll-driven: move the page to that step's slice of the pinned range
-        if (i >= N) return window.scrollTo({ top: st.end + 2, behavior: "smooth" });
-        const n = Math.max(0, i);
-        show(n);
-        window.scrollTo({ top: st.start + ((n + 0.5) / N) * (st.end - st.start), behavior: "smooth" });
-        return;
-      }
-      show((i + N) % N);
-    },
-    [show]
-  );
-
-  // Pin the section and map scroll progress to the active step (tablet/desktop).
-  useEffect(() => {
-    const el = root.current;
-    if (!el || reduced) return;
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px)", () => {
-      const st = ScrollTrigger.create({
-        trigger: el,
-        start: () => (el.offsetHeight < window.innerHeight ? "center center" : "top top"),
-        end: () => `+=${Math.round(window.innerHeight * 2.2)}`,
-        pin: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => show(Math.min(N - 1, Math.floor(self.progress * N)))
-      });
-      stRef.current = st;
-      setScrollDriven(true);
-      return () => {
-        stRef.current = null;
-        setScrollDriven(false);
-        st.kill();
-      };
-    });
-    return () => mm.revert();
-  }, [reduced, show]);
+  const go = useCallback((i) => show((i + N) % N), [show]);
 
   useEffect(() => {
     const el = root.current;
@@ -297,12 +253,13 @@ function WorkflowSection() {
     return () => (window.cancelIdleCallback ?? clearTimeout)(id);
   }, [enable3D]);
 
-  // Phones (no pin): gentle autoplay while in view.
+  // Advance on a timer while in view. Depending on `step` restarts the countdown
+  // after a manual choice, so every step gets its full time.
   useEffect(() => {
-    if (scrollDriven || reduced || paused || !visible) return;
-    const id = setInterval(() => show((stepRef.current + 1) % N), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [scrollDriven, reduced, paused, visible, show]);
+    if (reduced || !visible) return;
+    const id = setTimeout(() => go(step + 1), AUTOPLAY_MS);
+    return () => clearTimeout(id);
+  }, [step, reduced, visible, go]);
 
   return (
     <section
@@ -311,11 +268,7 @@ function WorkflowSection() {
       aria-labelledby="how-heading"
       className="section-x relative bg-background py-[clamp(1.5rem,3vw,3rem)]"
     >
-      <div
-        className="relative overflow-hidden rounded-[24px] border border-[#0a0a0b]/[.06] bg-[#fdf6f3] shadow-[0_1px_0_rgba(10,10,11,.03),0_30px_70px_-34px_rgba(120,70,40,.3)] [container-type:inline-size]"
-        onPointerEnter={() => setPaused(true)}
-        onPointerLeave={() => setPaused(false)}
-      >
+      <div className="relative overflow-hidden rounded-[24px] border border-[#0a0a0b]/[.06] bg-[#fdf6f3] shadow-[0_1px_0_rgba(10,10,11,.03),0_30px_70px_-34px_rgba(120,70,40,.3)] [container-type:inline-size]">
         <div className="flex flex-col min-[1440px]:block min-[1440px]:h-[40.5cqw] min-[1440px]:min-h-[500px]">
           {/* Left: copy */}
           <div className="relative z-20 flex flex-col p-6 sm:p-9 min-[1440px]:absolute min-[1440px]:inset-y-0 min-[1440px]:left-0 min-[1440px]:w-[33%] min-[1440px]:min-w-[380px] min-[1440px]:p-[2.2cqw]">
@@ -399,15 +352,15 @@ function WorkflowSection() {
               {/* photographic plate: woman, wall and marble table */}
               <div aria-hidden className="absolute inset-0 overflow-hidden min-[1440px]:overflow-visible">
                 <img
-                  src="/howitworks/scene.webp"
+                  src="/howitworks/scene-v2.webp"
                   alt=""
-                  width={1945}
-                  height={809}
+                  width={1579}
+                  height={656}
                   draggable={false}
                   className="pointer-events-none absolute left-[-30.6%] top-[-1.8%] w-[133.4%] max-w-none select-none"
                   style={{
-                    maskImage: "linear-gradient(90deg, transparent 20%, #000 29%)",
-                    WebkitMaskImage: "linear-gradient(90deg, transparent 20%, #000 29%)"
+                    maskImage: "linear-gradient(90deg, transparent 13%, #000 23%)",
+                    WebkitMaskImage: "linear-gradient(90deg, transparent 13%, #000 23%)"
                   }}
                 />
                 <div

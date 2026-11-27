@@ -742,3 +742,300 @@ section:has(.orbit[data-open="true"]) .hero-streak {
     transition-delay: 0s;
   }
 }
+
+/* ---- Industries + call recordings ---- */
+.ind-section:not([data-live="true"]) :is(.ind-anim, .dock-phone, .dock-wave span) {
+  animation-play-state: paused !important;
+}
+.ind-drift {
+  animation: ind-drift 18s ease-in-out infinite alternate;
+}
+.ind-float {
+  animation: disc-float 6s ease-in-out infinite;
+}
+.ind-trail,
+.ind-comet {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.ind-trail {
+  stroke: rgba(255, 190, 110, 0.5);
+  stroke-width: 1.5;
+}
+.ind-comet {
+  stroke: #fff3de;
+  stroke-width: 3;
+  stroke-dasharray: 14 86;
+  animation: ind-comet 3.8s linear infinite;
+}
+.ind-pill-wave {
+  position: absolute;
+  inset: 18% 6% 18% auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.75;
+  mask-image: linear-gradient(to right, transparent, #000);
+}
+.ind-pill-wave span {
+  width: 2px;
+  border-radius: 2px;
+  background: #f0a04b;
+  animation: dock-beat 0.9s ease-in-out infinite alternate;
+}
+
+.call-dock {
+  position: relative;
+  margin: 0 calc(var(--u) * 1) calc(var(--u) * 1);
+  padding: max(14px, calc(var(--u) * 1.5));
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 239, 0.86));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+    0 -18px 44px -28px rgba(150, 95, 45, 0.4),
+    0 18px 40px -26px rgba(110, 70, 35, 0.35);
+}
+.dock-phone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(160deg, #f7ac5c, #d96f14);
+  box-shadow: 0 10px 22px -8px rgba(217, 111, 20, 0.75);
+}
+.dock-phone::before,
+.dock-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232, 133, 44, 0.65);
+  animation: dock-ring 2.4s ease-out infinite;
+  animation-play-state: inherit;
+}
+.dock-phone::after {
+  animation-delay: 1.2s;
+}
+.ind-section:not([data-live="true"]) .dock-phone::before,
+.ind-section:not([data-live="true"]) .dock-phone::after {
+  animation-play-state: paused;
+}
+.dock-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 133, 44, 0.3);
+  background: #fff6ec;
+  font-size: 0.72rem;
+}
+.dock-count > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8852c;
+}
+.dock-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: max(0.75rem, calc(var(--u) * 0.95));
+  font-weight: 500;
+  box-shadow: 0 8px 20px -12px rgba(80, 45, 15, 0.5);
+}
+
+.dock-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max(214px, calc((100% - 30px) / 4)), 1fr);
+  gap: 10px;
+  margin: 6px -6px 0;
+  padding: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+  scrollbar-width: none;
+}
+.dock-track::-webkit-scrollbar {
+  display: none;
+}
+.dock-track[data-all="true"] {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(214px, 1fr));
+  overflow: visible;
+}
+.dock-item {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.dock-card {
+  height: 100%;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 80, 45, 0.09),
+    0 10px 22px -18px rgba(90, 55, 25, 0.55);
+  transition:
+    translate 0.35s var(--ease-out-expo),
+    box-shadow 0.35s ease;
+}
+.dock-card:hover {
+  translate: 0 -4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 133, 44, 0.4),
+    0 18px 30px -18px rgba(190, 105, 30, 0.6);
+}
+.dock-card[data-on="true"] {
+  background: linear-gradient(170deg, #fffaf4, #ffeddb);
+  box-shadow:
+    inset 0 0 0 1.5px #ee9a46,
+    0 0 22px -4px rgba(245, 154, 60, 0.6);
+}
+.dock-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #f3ece5;
+  transition:
+    rotate 0.35s var(--ease-out-expo),
+    background-color 0.3s,
+    color 0.3s;
+}
+.dock-card:hover .dock-card-icon {
+  rotate: -8deg;
+}
+.dock-card[data-on="true"] .dock-card-icon {
+  background: #e8852c;
+  color: #fff;
+}
+.dock-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 14px -7px rgba(60, 35, 10, 0.55);
+  transition:
+    scale 0.2s ease,
+    background-color 0.2s,
+    color 0.2s;
+}
+.dock-play:hover {
+  scale: 1.1;
+}
+.dock-play:hover,
+.dock-play[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+.dock-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  height: 28px;
+  flex: 1;
+  cursor: pointer;
+}
+.dock-wave span {
+  flex: 1;
+  min-width: 0;
+  border-radius: 3px;
+  background: #cdbfb4;
+  transition: background-color 0.15s;
+}
+.dock-wave span[data-done="true"] {
+  background: #e8852c;
+}
+.dock-card[data-sounding="true"] .dock-wave span {
+  animation: dock-beat-loud 0.5s ease-in-out infinite alternate;
+}
+.dock-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #fbeedd;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a4026;
+}
+.dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e0cfc0;
+  transition:
+    width 0.35s var(--ease-out-expo),
+    background-color 0.3s;
+}
+.dock-dot[aria-current="true"] {
+  width: 22px;
+  background: #e8852c;
+}
+@keyframes ind-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes ind-comet {
+  from {
+    stroke-dashoffset: 114;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dock-beat {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(0.75);
+  }
+}
+@keyframes dock-beat-loud {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+@keyframes dock-ring {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ind-section *,
+  .ind-section *::before,
+  .ind-section *::after {
+    animation: none !important;
+  }
+}
