@@ -19,7 +19,9 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="js">
+    // browser extensions add attributes to <html> before React loads; this ignores
+    // mismatches on this element's own attributes only, not on anything inside it
+    <html lang="en" className="js" suppressHydrationWarning>
       <body className="min-h-screen overflow-x-clip">
         <Shell>{children}</Shell>
       </body>
