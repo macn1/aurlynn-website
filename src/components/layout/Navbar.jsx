@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { gsap } from "@/lib/animation/gsap";
-import { navGroups, site } from "@/lib/site";
+import { headerGroups, site } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
 import { MobileMenu } from "./MobileMenu";
 function Navbar() {
@@ -60,7 +60,7 @@ function Navbar() {
 
           <nav aria-label="Primary" className="ml-[calc(var(--u)*1.8)] hidden lg:block">
             <ul className="flex items-center gap-[calc(var(--u)*2.2)]">
-              {navGroups.map((group) => {
+              {headerGroups.map((group) => {
     const single = group.items.length === 1;
     return <li
       key={group.label}

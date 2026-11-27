@@ -1,4 +1,4 @@
-import { navGroups } from "@/data/navigation";
+import { headerGroups, navGroups } from "@/data/navigation";
 
 const site = {
   name: "Aurlynn",
@@ -11,4 +11,4 @@ const site = {
     "Aurlynn is an AI voice agent platform for businesses that enables intelligent voice conversations and business workflow automation.",
 };
 
-export { site, navGroups };
+export { site, navGroups, headerGroups };

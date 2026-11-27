@@ -1,6 +1,7 @@
 export const navGroups = [
   {
     label: "Products",
+    hidden: true, // not in the header or mobile menu; its pages are still listed in the footer
     items: [
       { label: "B2B", href: "/b2b", description: "Sales, qualification and follow-up" },
       { label: "B2C", href: "/b2c", description: "Enquiries, bookings and support" },
@@ -51,6 +52,10 @@ export const navGroups = [
       { label: "Contact", href: "/contact" },
     ],
   },
+  // one item, so the header links straight to the page instead of opening a menu
+  { label: "Pricing", items: [{ label: "Pricing", href: "/pricing" }] },
 ];
+
+export const headerGroups = navGroups.filter((group) => !group.hidden);
 
 export const primaryCta = { label: "See Aurlynn in Action", href: "/contact" };

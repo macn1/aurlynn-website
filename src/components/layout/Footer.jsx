@@ -3,7 +3,7 @@ import { Link } from "@/components/ui/Link";
 import { Mail } from "lucide-react";
 import { navGroups, site } from "@/lib/site";
 const COLUMNS = navGroups
-  .filter((g) => g.label !== "Resources")
+  .filter((g) => g.label !== "Resources" && g.label !== "Pricing")
   .map((g) => ({
     title: g.label,
     links: (g.label === "Company" ? [...g.items, ...navGroups.find((x) => x.label === "Resources").items] : g.items).map((i) => [i.label, i.href]),
