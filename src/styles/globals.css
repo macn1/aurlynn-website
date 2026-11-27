@@ -1039,3 +1039,355 @@ section:has(.orbit[data-open="true"]) .hero-streak {
     animation: none !important;
   }
 }
+
+/* ---- Integrations: tools flowing into the Aurlynn hub ---- */
+.intg {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 4.5vw, 5rem);
+  background:
+    radial-gradient(ellipse 42% 46% at 50% 62%, rgba(255, 205, 160, 0.3), transparent 70%),
+    linear-gradient(180deg, var(--background), #fcf4ee 20%, #fcf4ee 80%, var(--background));
+}
+/* entrance: rises in, in order of --d */
+.intg-in {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.6s ease calc(var(--d) * 90ms),
+    translate 0.8s var(--ease-out-expo) calc(var(--d) * 90ms);
+}
+.intg[data-seen="true"] .intg-in {
+  opacity: 1;
+  translate: 0 0;
+}
+/* cards stack around the hub on narrow screens and form one row when they fit */
+.intg-flow {
+  container-type: inline-size;
+  margin-top: calc(var(--u) * 2.8);
+}
+.intg-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.intg-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.4cqw, 1.4rem);
+  width: 100%;
+}
+.intg-strands {
+  display: none;
+}
+@container (min-width: 940px) {
+  .intg-row {
+    display: grid;
+    grid-template-columns: minmax(0, 3.45fr) minmax(0, 0.85fr) minmax(0, 1.14fr) minmax(0, 0.85fr) minmax(0, 3.45fr);
+    gap: 0;
+  }
+  .intg-group {
+    gap: 1.2cqw;
+  }
+  .intg-strands {
+    display: block;
+  }
+}
+
+.intg-card,
+.intg-hub,
+.intg-bar {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(255, 249, 245, 0.72));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(160, 110, 70, 0.05),
+    0 24px 40px -26px rgba(150, 95, 50, 0.4);
+}
+/* the hub sits above the tools, which start hidden behind it (see useBurst) */
+.intg-group {
+  position: relative;
+  z-index: 1;
+}
+.intg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: max(12px, calc(var(--u) * 1)) 6px;
+  border-radius: max(17px, calc(var(--u) * 1.6));
+  text-align: center;
+  transition:
+    translate 0.35s var(--ease-out-expo),
+    box-shadow 0.35s;
+}
+.intg-card:hover {
+  translate: 0 -7px;
+  box-shadow:
+    inset 0 0 0 1.5px #ffd3ac,
+    0 0 26px -2px rgba(255, 170, 90, 0.5),
+    0 28px 40px -24px rgba(170, 100, 40, 0.5);
+}
+.intg-logo {
+  display: grid;
+  place-items: center;
+  width: max(38px, calc(var(--u) * 3.8));
+  height: max(32px, calc(var(--u) * 3.1));
+  transition: scale 0.35s cubic-bezier(0.22, 1.6, 0.36, 1);
+}
+.intg-card:hover .intg-logo {
+  scale: 1.18;
+}
+.intg-logo svg {
+  width: 100%;
+  height: 100%;
+}
+.intg-card h3 {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 2.4em; /* every card is the same height, even when a name wraps */
+  margin-block: calc(var(--u) * 0.15);
+  font-size: max(0.78rem, calc(var(--u) * 1.1));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.intg-status,
+.intg-connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem max(0.5rem, calc(var(--u) * 0.75));
+  border-radius: 999px;
+  font-size: max(0.66rem, calc(var(--u) * 0.82));
+  white-space: nowrap;
+}
+.intg-status {
+  background: #e2f8dc;
+  color: #17621f;
+}
+.intg-connect {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.14);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.intg-connect svg {
+  transition: rotate 0.35s var(--ease-out-expo);
+}
+.intg-connect:hover {
+  background: #0f0e0d;
+  color: #fff;
+}
+.intg-connect:hover svg {
+  rotate: 90deg;
+}
+
+.intg-strands {
+  position: relative;
+  align-self: center;
+  height: calc(var(--u) * 9.6);
+}
+.intg-strands[data-side="right"] {
+  scale: -1 1;
+}
+.intg-strands svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.intg-line,
+.intg-packet {
+  fill: none;
+  stroke-linecap: round;
+}
+.intg-line {
+  stroke: #f7c99e;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgba(255, 180, 100, 0.75));
+  stroke-dasharray: 100 100;
+}
+/* light travelling along each strand: into the hub, then back out */
+.intg-packet {
+  stroke: #ffab4d;
+  stroke-width: 7;
+  stroke-dasharray: 0.01 200;
+  opacity: 0;
+}
+.intg[data-open="true"] .intg-packet {
+  animation: intg-flow 2.6s ease-in-out calc(var(--i) * 0.45s) infinite;
+}
+.intg[data-open="true"] g:nth-of-type(even) .intg-packet {
+  animation-direction: reverse;
+}
+.intg-strands > span {
+  position: absolute;
+  left: 6.15%;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: #ffd2a6;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 12px 4px rgba(255, 170, 90, 0.6);
+}
+
+.intg-hub-wrap {
+  position: relative;
+  z-index: 2;
+  order: -1;
+  width: max(128px, calc(var(--u) * 12.4));
+  aspect-ratio: 1;
+  justify-self: center;
+}
+@container (min-width: 940px) {
+  .intg-hub-wrap {
+    order: 0;
+    width: 100%;
+  }
+}
+.intg-hub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  height: 100%;
+  border-radius: 28%;
+  box-shadow:
+    inset 0 0 0 1px #fff,
+    inset 0 -18px 26px -12px rgba(255, 175, 95, 0.4),
+    0 0 40px -4px rgba(255, 175, 95, 0.55),
+    0 26px 36px -22px rgba(190, 110, 45, 0.6);
+  animation: disc-float 6s ease-in-out infinite;
+}
+.intg-hub img {
+  width: 40%;
+  height: auto;
+}
+.intg-hub span {
+  margin-right: -0.32em;
+  font-size: max(0.74rem, calc(var(--u) * 1.08));
+  font-weight: 500;
+  letter-spacing: 0.32em;
+}
+.intg-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 28%;
+  border: 1.5px solid rgba(255, 165, 85, 0.5);
+  animation: intg-pulse 3.2s ease-out infinite;
+}
+.intg-pulse + .intg-pulse {
+  animation-delay: 1.6s;
+}
+
+.intg-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 100%;
+  margin: calc(var(--u) * 2.4) auto 0;
+  padding: 0.75rem;
+  border-radius: 28px;
+}
+.intg-bar li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: max(0.74rem, calc(var(--u) * 0.95));
+  font-weight: 500;
+}
+.intg-bar-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 16px -10px rgba(150, 95, 50, 0.5);
+}
+.intg[data-seen="true"] .intg-bar-icon {
+  animation: intg-glow 6s ease-in-out calc(2s + var(--i) * 1.5s) infinite;
+}
+@media (max-width: 479px) {
+  .intg-bar li {
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+  .intg-bar li .intg-bar-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (min-width: 900px) {
+  .intg-bar {
+    display: flex;
+    gap: 0;
+    width: fit-content;
+    padding: 0.55rem calc(var(--u) * 1.2);
+    border-radius: 999px;
+  }
+  .intg-bar li {
+    padding-inline: calc(var(--u) * 2);
+    white-space: nowrap;
+  }
+  .intg-bar li + li {
+    border-left: 1px solid rgba(60, 40, 20, 0.12);
+  }
+}
+.intg:not([data-live="true"]) * {
+  animation-play-state: paused !important;
+}
+
+@keyframes intg-flow {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes intg-pulse {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.35;
+    opacity: 0;
+  }
+}
+@keyframes intg-glow {
+  0%,
+  22%,
+  100% {
+    scale: 1;
+    box-shadow: 0 8px 16px -10px rgba(150, 95, 50, 0.5);
+  }
+  10% {
+    scale: 1.14;
+    box-shadow:
+      0 0 0 1.5px #ffc08a,
+      0 0 18px 2px rgba(255, 160, 75, 0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intg *,
+  .intg *::before,
+  .intg *::after {
+    animation: none !important;
+    transition-delay: 0s !important;
+  }
+}

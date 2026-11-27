@@ -12,10 +12,10 @@ function Home() {
   return <>
       <Seo title="Aurlynn | AI Voice Agents for Business" description="AI voice agents that talk to customers, qualify leads, book appointments, answer enquiries and automate business workflows." path="/" schema={[softwareSchema(site.description)]} />
       <HeroSection />
+      <IntegrationSection />
       <ProblemStatement />
       <WorkflowSection />
       <IndustryShowcase />
-      <IntegrationSection />
       <FinalCTA />
     </>;
 }
