@@ -4,6 +4,7 @@ import { AudioLines } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/animation/gsap";
 import { heroMotion } from "@/lib/animation/heroMotion";
 import { HeroArt } from "./HeroArt";
+import { IndustryOrbit } from "./IndustryOrbit";
 import { Button } from "@/components/ui/Button";
 function HeroSection() {
   const root = useRef(null);
@@ -69,6 +70,7 @@ function HeroSection() {
   >
       <div ref={stage} className="absolute inset-x-0 bottom-0 top-0 -z-10 md:top-auto md:h-[calc(var(--u)*63)]">
         <HeroArt />
+        <IndustryOrbit />
       </div>
       {
     /* Dissolve the hero into the page background so there is no seam below it. */
@@ -78,11 +80,12 @@ function HeroSection() {
     className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[calc(var(--u)*5)] bg-gradient-to-b from-transparent to-background"
   />
 
-      <div className="relative z-10 flex flex-col items-center px-5 pt-[calc(var(--nav-h)+var(--u)*2.6)] text-center md:pt-[calc(var(--u)*7.9)]">
-        <p data-hero="eyebrow" className="hero-eyebrow">
+      {/* only the text and buttons take the pointer, so the ball underneath stays hoverable */}
+      <div className="pointer-events-none relative z-10 flex flex-col items-center px-5 pt-[calc(var(--nav-h)+var(--u)*2.6)] text-center md:pt-[calc(var(--u)*7.9)]">
+        <p data-hero="eyebrow" className="pointer-events-auto hero-eyebrow">
           The Conversational AI Platform
         </p>
-        <h1 id="hero-heading" className="hero-title mx-auto mt-[calc(var(--u)*1.75)] max-w-4xl">
+        <h1 id="hero-heading" className="pointer-events-auto hero-title mx-auto mt-[calc(var(--u)*1.75)] max-w-4xl">
           <span className="block overflow-hidden pb-[0.1em]">
             <span data-hero-line className="block">
               Every caller
@@ -96,12 +99,12 @@ function HeroSection() {
         </h1>
         <p
     data-hero="copy"
-    className="mx-auto mt-7 max-w-2xl font-[family-name:var(--font-inter)] text-base leading-relaxed text-[#55555c] sm:text-lg"
+    className="pointer-events-auto mx-auto mt-7 max-w-2xl font-[family-name:var(--font-inter)] text-base leading-relaxed text-[#55555c] sm:text-lg"
   >
           Aurlynn voice agents answer, qualify, book and follow up on every call, in seconds and around the clock, so no
           customer is left waiting.
         </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="pointer-events-auto mt-9 flex flex-wrap items-center justify-center gap-3">
           <div data-hero="cta">
             <Button href="/request-demo" arrow icon={<AudioLines aria-hidden size={15} />}>
               Request a Demo
