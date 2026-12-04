@@ -124,7 +124,7 @@ function LiveCard({ industry, animate = true }) {
     }, 12500)];
     return () => t.forEach(clearTimeout);
   }, [animate, cycle]);
-  return <div key={cycle} className="w-full rounded-2xl border border-white/70 bg-white/92 p-4 shadow-[0_30px_60px_-24px_rgba(40,25,10,0.55)] backdrop-blur-md" style={{ "--a": c.accent }}>
+  return <div key={cycle} className="w-full rounded-2xl border border-white/70 bg-white/92 p-4 shadow-[0_30px_60px_-24px_rgba(40,25,10,0.55)]" style={{ "--a": c.accent }}>
       <div className="flex items-center gap-2.5">
         <span className="inline-flex size-8 items-center justify-center rounded-lg text-white" style={{ background: c.accent }}>
           <Icon size={16} strokeWidth={1.7} aria-hidden />

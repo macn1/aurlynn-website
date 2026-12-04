@@ -4,11 +4,44 @@ import { AudioLines } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/animation/gsap";
 import { heroMotion } from "@/lib/animation/heroMotion";
 import { HeroArt } from "./HeroArt";
-import { IndustryOrbit } from "./IndustryOrbit";
+import { IndustryDiscs, IndustryLabel, useIndustryHover } from "./IndustryCarousel";
 import { Button } from "@/components/ui/Button";
 function HeroSection() {
   const root = useRef(null);
   const stage = useRef(null);
+  const hover = useIndustryHover();
+  // In short desktop windows, shrink the art and move it down so the carousel clears the buttons.
+  useEffect(() => {
+    const sec = root.current;
+    const box = stage.current;
+    const mq = window.matchMedia("(hover: hover) and (min-width: 1024px)");
+    const cta = sec.querySelector("[data-hero='cta']")?.parentElement;
+    const fit = () => {
+      box.style.removeProperty("--fit-w");
+      box.style.removeProperty("--fit-top");
+      if (!mq.matches || !cta) return;
+      const u = Math.min(window.innerWidth / 100, 15);
+      const width = 91.2 * u;
+      // the art's top inside the section (the stage is anchored to the section's bottom)
+      const top = box.offsetTop + 30.85 * u;
+      // art is 3:1; ball top and bottom sit at 4% and 26.6% of the art width below its top
+      const ctaBottom = cta.offsetTop + cta.offsetHeight;
+      const ballTop = Math.max(top + 0.04 * width, ctaBottom + 10);
+      const room = sec.clientHeight - 28 - ballTop;
+      const w = Math.max(60 * u, Math.min(width, room / 0.226));
+      if (w === width && ballTop === top + 0.04 * width) return;
+      box.style.setProperty("--fit-w", `${w}px`);
+      box.style.setProperty("--fit-top", `${ballTop - 0.04 * w - box.offsetTop}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(sec);
+    mq.addEventListener("change", fit);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", fit);
+    };
+  }, []);
   useEffect(() => {
     let onMove = null;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -69,8 +102,7 @@ function HeroSection() {
     className="relative isolate h-[var(--hero-h)] overflow-hidden hero-bg [--hero-h:max(100svh,730px)] md:[--hero-h:max(100svh,520px)]"
   >
       <div ref={stage} className="absolute inset-x-0 bottom-0 top-0 -z-10 md:top-auto md:h-[calc(var(--u)*63)]">
-        <HeroArt />
-        <IndustryOrbit />
+        <HeroArt under={<IndustryDiscs {...hover} />} over={<IndustryLabel {...hover} />} />
       </div>
       {
     /* Dissolve the hero into the page background so there is no seam below it. */

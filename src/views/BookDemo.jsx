@@ -41,7 +41,7 @@ function WhatYoullSee({ className = "" }) {
 
 /**
  * Spec section 6.1. Replaces /contact and /request-demo.
- * Prefills from ?industry=, ?lang= and ?intent= (quote or pilot).
+ * Prefills from ?industry=, ?lang=, ?phone= and ?intent= (quote, pilot or call).
  * The form still opens an email: spam protection, same-business-day routing, the instant
  * calendar picker and the post-submit sample player need a backend and are not built yet.
  */
@@ -152,7 +152,7 @@ export default function BookDemo() {
               </div>
               <div>
                 <label className={label} htmlFor="phone">Phone number <span className="font-normal text-secondary">(optional)</span></label>
-                <input id="phone" name="phone" type="tel" autoComplete="tel" className={field} />
+                <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue={params.get("phone") ?? ""} className={field} />
               </div>
               <div>
                 <label className={label} htmlFor="message">Message <span className="font-normal text-secondary">(optional)</span></label>

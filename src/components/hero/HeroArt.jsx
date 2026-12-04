@@ -6,7 +6,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { heroMotion } from "@/lib/animation/heroMotion";
 import { useTier } from "@/lib/quality";
 import { createWaveGL } from "./waveGL";
-import { BALL, BALL_CENTRE, DISCS } from "./mergeLayers";
+import { BALL } from "./mergeLayers";
 const CX = 0.5;
 const CY = 0.459;
 const RADIUS = 0.113;
@@ -62,7 +62,11 @@ function sparkAt(i, t, cx, cy, r, w) {
     0.5 + 0.5 * Math.sin(t * s.speed + s.phase)
   ];
 }
-function HeroArt() {
+/*
+ * under / over: the industry carousel (discs behind the ball, label inside it). Only used
+ * where there is a real pointer and room; the photo with its baked-in discs shows elsewhere.
+ */
+function HeroArt({ under = null, over = null }) {
   const canvas = useRef(null);
   const wrap = useRef(null);
   const tier = useTier();
@@ -77,6 +81,7 @@ function HeroArt() {
   useEffect(() => {
     tierRef.current = tier;
   }, [tier]);
+  const carousel = canMerge && !!under;
   const want3d = process.env.NEXT_PUBLIC_HERO_3D === "1";
   useEffect(() => {
     if (!want3d || tier === "low" || !hasWebGL()) return;
@@ -125,14 +130,14 @@ function HeroArt() {
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     let voice = 0;
-    let hush = 0;
+    let drop = heroMotion.drop;
     const drawGL = (t) => {
       const tr = tierRef.current;
       const r = RADIUS * w;
       const cx = CX * w;
-      const cy = CY * h;
+      const cy = CY * h + drop * r * 0.5;
       const intro = heroMotion.wave;
-      const lines = 1 - hush;
+      const lines = 1;
       const count = tr === "high" ? SPARKS.length : tr === "medium" ? 8 : 0;
       gl.draw({
         t,
@@ -144,11 +149,11 @@ function HeroArt() {
         cy,
         intro,
         lines,
-        energy: 1 + voice * 0.9,
+        energy: (1 + voice * 0.9) * (1 - drop * 0.5),
         reach: w * 0.5 * (0.15 + 0.85 * intro),
         mid: tr === "low" ? 0 : 1,
         pulse: 0.85 + 0.15 * Math.sin(t * 1.4) + voice * 0.4,
-        bars: Float32Array.from({ length: BARS }, (_, i) => barHeight(i, t, voice, intro, r)),
+        bars: Float32Array.from({ length: BARS }, (_, i) => barHeight(i, t, voice, intro, r) * (1 - drop * 0.55)),
         sparks: Array.from({ length: count }, (_, i) => {
           const [x, y, size, twinkle] = sparkAt(i, t, cx, cy, r, w);
           return [x, y, size, twinkle * 0.9 * intro * lines];
@@ -160,13 +165,12 @@ function HeroArt() {
       ctx.clearRect(0, 0, w, h);
       const r = RADIUS * w;
       const cx = CX * w;
-      const cy = CY * h;
+      const cy = CY * h + drop * r * 0.5;
       const intro = heroMotion.wave;
-      const energy = 1 + voice * 0.9;
+      const energy = (1 + voice * 0.9) * (1 - drop * 0.5);
       const reach = w * 0.5 * (0.15 + 0.85 * intro);
       const steps = tr === "high" ? 80 : 48;
-      // horizontal lines and sparks fade out while the industries are open; the vertical bars stay
-      const lines = 1 - hush;
+      const lines = 1;
       for (const wv of WAVES) {
         if (lines < 0.01) break;
         ctx.globalAlpha = lines;
@@ -219,7 +223,7 @@ function HeroArt() {
       const bars = [];
       for (let i = 0; i < BARS; i++) {
         const u = i / (BARS - 1) - 0.5;
-        const bh = barHeight(i, t, voice, intro, r);
+        const bh = barHeight(i, t, voice, intro, r) * (1 - drop * 0.55);
         bars.push({ x: cx + u * 1.35 * r - barW / 2, y: cy - bh / 2, bh });
       }
       ctx.globalAlpha = 0.4;
@@ -258,16 +262,16 @@ function HeroArt() {
       heroMotion.wave = 1;
       resize();
       draw(0);
-      // no animation loop here, so redraw the still frame when the hover state changes
+      // no animation loop here, so redraw the still frame when an industry is hovered
       const redraw = () => {
-        hush = heroMotion.hush;
+        drop = heroMotion.drop;
         draw(0);
       };
-      window.addEventListener("hero:hush", redraw);
+      window.addEventListener("hero:drop", redraw);
       return () => {
         ro.disconnect();
         gl?.dispose();
-        window.removeEventListener("hero:hush", redraw);
+        window.removeEventListener("hero:drop", redraw);
       };
     }
     let raf = 0;
@@ -283,7 +287,7 @@ function HeroArt() {
       last = now;
       lastDraw = now;
       voice += (heroMotion.voice - voice) * Math.min(1, dt * 8);
-      hush += (heroMotion.hush - hush) * Math.min(1, dt * 9);
+      drop += (heroMotion.drop - drop) * Math.min(1, dt * 4);
       draw(now / 1e3);
     };
     const start = () => {
@@ -318,7 +322,8 @@ function HeroArt() {
   return <div
     ref={wrap}
     data-hero="art"
-    className="absolute left-[calc(50%-var(--art-w)*0.495)] top-[372px] aspect-[2172/724] w-[var(--art-w)] [--art-w:315vw] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent),linear-gradient(to_bottom,transparent,black_20%,black_88%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] md:top-[calc(var(--u)*30.85)] md:[--art-w:calc(var(--u)*91.2)]"
+    data-paused={!active}
+    className="absolute left-[calc(50%-var(--art-w)*0.495)] top-[372px] aspect-[2172/724] w-[var(--art-w)] [--art-w:315vw] [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent),linear-gradient(to_bottom,transparent,black_20%,black_88%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in] md:top-[var(--fit-top,calc(var(--u)*30.85))] md:[--art-w:var(--fit-w,calc(var(--u)*91.2))]"
   >
       <div data-hero-float className="absolute inset-0 motion-safe:animate-[hero-float_9s_ease-in-out_infinite]">
         <img
@@ -329,26 +334,11 @@ function HeroArt() {
     className={`absolute inset-0 size-full select-none object-cover transition-opacity duration-1000 ${live ? "opacity-0" : "opacity-100"}`}
     draggable={false}
   />
-        {
-    /* same picture in layers: shown on hover so the side discs can slide into the ball */
-  }
-        {!live && canMerge && <div aria-hidden className="hero-merge pointer-events-none absolute inset-0">
-            <img src="/hero/merge-v2-plate.webp" alt="" decoding="async" className="absolute inset-0 size-full select-none object-cover" draggable={false} />
-            {DISCS.map(({ box, centre }, i) => <img
-      key={i}
-      src={`/hero/merge-v2-disc-${i + 1}.webp`}
-      alt=""
-      decoding="async"
-      draggable={false}
-      className="hero-merge-disc absolute max-w-none select-none"
-      style={{
-        ...box,
-        // distance to the ball centre, as a share of this sprite's own width
-        "--shift": `${(BALL_CENTRE - centre) / parseFloat(box.width) * 100}%`,
-        "--order": i < 4 ? 3 - i : 6 - i
-      }}
-    />)}
-            <img src="/hero/merge-v2-ball.webp" alt="" decoding="async" className="absolute max-w-none select-none" style={BALL} draggable={false} />
+        {/* the photo again in layers (scene, discs, ball), so each disc can respond to hover */}
+        {!live && carousel && <div className="hero-carousel absolute inset-0 isolate">
+            <img src="/hero/merge-v2-plate.webp" alt="" aria-hidden decoding="async" className="absolute inset-0 size-full select-none object-cover" draggable={false} />
+            {under}
+            <img src="/hero/merge-v2-ball.webp" alt="" aria-hidden decoding="async" className="pointer-events-none absolute z-20 max-w-none select-none" style={BALL} draggable={false} />
           </div>}
         {show3d && <div className={`absolute inset-0 transition-opacity duration-1000 [mask-image:radial-gradient(ellipse_52%_62%_at_50%_50%,black_55%,transparent_100%)] ${ready ? "opacity-100" : "opacity-0"}`}>
             <HeroModelScene tier={tier} lite={lite} animate={!reducedMotion} active={active} onReady={() => setReady(true)} />
@@ -366,7 +356,8 @@ function HeroArt() {
       className="pointer-events-none absolute inset-x-[3%] top-[44.6%] h-[2.4%] mix-blend-screen blur-[5px] will-change-[opacity] motion-safe:animate-[bloom_4s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white to-transparent"
     />
         </div>
-        <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
+        <canvas ref={canvas} aria-hidden className="hero-wave pointer-events-none absolute inset-0 size-full" />
+        {!live && carousel && over}
       </div>
     </div>;
 }

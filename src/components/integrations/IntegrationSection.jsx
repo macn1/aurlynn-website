@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CircleCheck, Code2, LayoutGrid, Plus, Repeat, ShieldCheck, Zap } from "lucide-react";
 import { siGooglecalendar, siHubspot, siZoho } from "simple-icons";
 import { Link } from "@/components/ui/Link";
-import { gsap } from "@/lib/animation/gsap";
 
 function SimpleMark({ icon, viewBox = "0 0 24 24", className }) {
   return <svg viewBox={viewBox} aria-hidden fill={`#${icon.hex}`} className={className}>
@@ -28,13 +27,10 @@ function SlackMark() {
     </svg>;
 }
 
-/* three tools either side of the hub */
-const LEFT = [
+const TOOLS = [
   { name: "Salesforce", mark: <SalesforceMark />, connected: true },
   { name: "HubSpot", mark: <SimpleMark icon={siHubspot} />, connected: true },
-  { name: "Calendar", mark: <SimpleMark icon={siGooglecalendar} /> }
-];
-const RIGHT = [
+  { name: "Calendar", mark: <SimpleMark icon={siGooglecalendar} /> },
   { name: "Zoho", mark: <SimpleMark icon={siZoho} viewBox="0 6.5 24 11" /> },
   { name: "Slack", mark: <SlackMark />, connected: true },
   { name: "API & Webhooks", mark: <Code2 aria-hidden strokeWidth={2.4} color="#2b7cf0" /> }
@@ -45,11 +41,13 @@ const FEATURES = [
   { label: "Secure & compliant", icon: ShieldCheck },
   { label: "No complex setup", icon: LayoutGrid }
 ];
-/* two strands joining into the hub, in a 130 x 160 box; the right side is mirrored */
-const STRANDS = ["M 8 40 C 62 40, 62 80, 130 80", "M 8 120 C 62 120, 62 80, 130 80"];
+/* the gold line behind the cards: a slow wave across the full width (1000 x 100 box) */
+const LINE = "M -20 78 C 60 76, 90 50, 160 50 S 260 58, 330 54 S 430 46, 500 50 S 600 58, 670 54 S 770 46, 840 50 S 940 74, 1020 80";
+/* seconds for the light to cross the line; each card glows as the light reaches it */
+const LAP = 5.2;
 
-function ToolCard({ tool, order }) {
-  return <li className="intg-card-slot" data-order={order}>
+function ToolCard({ tool, i }) {
+  return <li className="intg-card-slot" style={{ "--i": i, "--ping": `${LAP * (0.12 + i * 0.152)}s` }}>
       <article className="intg-card">
         <span className="intg-logo">{tool.mark}</span>
         <h3>{tool.name}</h3>
@@ -64,133 +62,54 @@ function ToolCard({ tool, order }) {
     </li>;
 }
 
-function Strands({ side }) {
-  return <div aria-hidden className="intg-strands" data-side={side}>
-      <svg viewBox="0 0 130 160" preserveAspectRatio="none">
-        {STRANDS.map((d, i) => <g key={d} style={{ "--i": i + (side === "right" ? 2 : 0) }}>
-            <path d={d} pathLength="100" className="intg-line" />
-            <path d={d} pathLength="100" className="intg-packet" />
-          </g>)}
-      </svg>
-      <span style={{ top: "25%" }} />
-      <span style={{ top: "75%" }} />
-    </div>;
-}
-
-/* how far an element must move to sit on the hub; offsets ignore transforms, so it stays accurate mid-animation */
-function toHub(el, hub) {
-  const centre = (node) => {
-    let x = node.offsetWidth / 2;
-    let y = node.offsetHeight / 2;
-    for (let n = node; n; n = n.offsetParent) {
-      x += n.offsetLeft;
-      y += n.offsetTop;
-    }
-    return { x, y };
-  };
-  const a = centre(el);
-  const b = centre(hub);
-  return { x: b.x - a.x, y: b.y - a.y };
-}
-
-/*
- * Tied to the scroll position: as the section rises from under the hero, the hub
- * appears and the tools travel out from the middle. Scrolling back reverses it.
- */
-function useBurst(ref) {
-  useEffect(() => {
-    const root = ref.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.dataset.open = "true";
-      return;
-    }
-    const ctx = gsap.context((self) => {
-      const q = self.selector;
-      const hub = q(".intg-hub-wrap")[0];
-      const tl = gsap.timeline({
-        defaults: { ease: "power2.out" },
-        scrollTrigger: {
-          trigger: q(".intg-flow")[0],
-          start: "top 96%",
-          end: "center 52%",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          // the travelling lights start once the lines have arrived
-          onUpdate: (st) => {
-            root.dataset.open = String(st.progress > 0.92);
-          }
-        }
-      });
-      tl.fromTo(hub, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 0);
-      q(".intg-card-slot").forEach((card) => {
-        const order = Number(card.dataset.order);
-        tl.fromTo(card, { x: () => toHub(card, hub).x, y: () => toHub(card, hub).y, scale: 0.35 }, { x: 0, y: 0, scale: 1, duration: 0.55 }, 0.15 + order * 0.09);
-        tl.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.15 + order * 0.09);
-      });
-      // each strand draws from the hub outwards, then its end dot pops
-      tl.fromTo(q(".intg-line"), { strokeDashoffset: -100 }, { strokeDashoffset: 0, duration: 0.4 }, 0.35);
-      tl.fromTo(q(".intg-strands > span"), { scale: 0 }, { scale: 1, duration: 0.15, ease: "back.out(2.5)" }, 0.7);
-      tl.fromTo(q(".intg-status"), { scale: 0 }, { scale: 1, duration: 0.15, stagger: 0.04, ease: "back.out(2.2)" }, 0.76);
-      tl.fromTo(q(".intg-bar"), { clipPath: "inset(0 50% 0 50% round 999px)", opacity: 0 }, { clipPath: "inset(-40% -10% -60% -10% round 999px)", opacity: 1, duration: 0.3 }, 0.7);
-    }, root);
-    return () => ctx.revert();
-  }, [ref]);
-}
-
 function IntegrationSection() {
   const root = useRef(null);
-  // `seen` plays the entrance once; `live` pauses the looping motion off screen
+  // `seen` plays the entrance once; `live` pauses the looping light off screen
   const [seen, setSeen] = useState(false);
   const [live, setLive] = useState(false);
-  useBurst(root);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
       setLive(e.isIntersecting);
-      if (e.intersectionRatio >= 0.2) setSeen(true);
-    }, { threshold: [0, 0.2] });
+      if (e.intersectionRatio >= 0.25) setSeen(true);
+    }, { threshold: [0, 0.25] });
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
 
-  return <section ref={root} id="integrations" aria-labelledby="integrations-heading" data-seen={seen} data-live={live} className="intg section-x">
-      <div className="flex items-end justify-between gap-4">
-        <div className="intg-in" style={{ "--d": 0 }}>
-          <p className="eyebrow-sm">Integrations</p>
-          <h2 id="integrations-heading" className="display-section mt-[calc(var(--u)*1)] text-[max(1.6rem,calc(var(--u)*2.7))]">
+  return <section ref={root} id="integrations" aria-labelledby="integrations-heading" data-seen={seen} data-live={live} className="intg section-x" style={{ "--lap": `${LAP}s` }}>
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <p className="intg-in eyebrow-sm" style={{ "--d": 0 }}>Integrations</p>
+          <h2 id="integrations-heading" className="intg-in intg-title" style={{ "--d": 1 }}>
             Connects with the tools you already use.
           </h2>
+          <p className="intg-in intg-sub" style={{ "--d": 2 }}>Plug Aurlynn into your existing stack and keep everything in sync.</p>
         </div>
-        <Link href="/integrations" className="intg-in group hidden shrink-0 items-center gap-2 text-[max(0.75rem,calc(var(--u)*1.1))] sm:inline-flex" style={{ "--d": 1 }}>
+        <Link href="/integrations" className="intg-in intg-all group hidden sm:inline-flex" style={{ "--d": 3 }}>
           View all integrations
-          <ArrowRight size={14} aria-hidden className="transition-transform duration-250 group-hover:translate-x-0.5" />
+          <ArrowRight size={15} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </div>
 
-      <div className="intg-flow">
-        <div className="intg-row">
-          <ul className="intg-group" data-side="left" aria-label="Integrations">
-            {LEFT.map((t, i) => <ToolCard key={t.name} tool={t} order={2 - i} />)}
-          </ul>
-          <Strands side="left" />
-          <div className="intg-hub-wrap">
-            <span aria-hidden className="intg-pulse" />
-            <span aria-hidden className="intg-pulse" />
-            <div className="intg-hub">
-              <img src="/brand/aurlynn-mark.png" alt="" width={120} height={104} loading="lazy" decoding="async" />
-              <span>AURLYNN</span>
-            </div>
-          </div>
-          <Strands side="right" />
-          <ul className="intg-group" data-side="right" aria-label="More integrations">
-            {RIGHT.map((t, i) => <ToolCard key={t.name} tool={t} order={i} />)}
-          </ul>
-        </div>
+      <div className="intg-stage">
+        <svg aria-hidden className="intg-wire" viewBox="0 0 1000 100" preserveAspectRatio="none">
+          <path d={LINE} pathLength="100" className="intg-wire-glow" />
+          <path d={LINE} pathLength="100" className="intg-wire-core" />
+          {/* the travelling light: soft edges from layered strokes, not a blur filter, so it stays cheap to draw */}
+          <path d={LINE} pathLength="100" className="intg-wire-light intg-wire-light-outer" />
+          <path d={LINE} pathLength="100" className="intg-wire-light" />
+          <path d={LINE} pathLength="100" className="intg-wire-spark intg-wire-spark-halo" />
+          <path d={LINE} pathLength="100" className="intg-wire-spark" />
+        </svg>
+        <ul className="intg-cards" aria-label="Integrations">
+          {TOOLS.map((t, i) => <ToolCard key={t.name} tool={t} i={i} />)}
+        </ul>
       </div>
 
       <ul className="intg-bar">
         {FEATURES.map(({ label, icon: Icon }, i) => <li key={label} style={{ "--i": i }}>
             <span className="intg-bar-icon">
-              <Icon aria-hidden size={18} strokeWidth={1.8} />
+              <Icon aria-hidden size={19} strokeWidth={1.7} />
             </span>
             {label}
           </li>)}

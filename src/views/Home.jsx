@@ -5,6 +5,7 @@ const ProblemStatement = dynamic(() => import("@/components/problem/ProblemState
 const WorkflowSection = dynamic(() => import("@/components/workflow/WorkflowSection").then((m) => m.WorkflowSection));
 const IndustryShowcase = dynamic(() => import("@/components/industries/IndustryShowcase").then((m) => m.IndustryShowcase));
 const IntegrationSection = dynamic(() => import("@/components/integrations/IntegrationSection").then((m) => m.IntegrationSection));
+const LiveCallSection = dynamic(() => import("@/components/livecall/LiveCallSection").then((m) => m.LiveCallSection));
 const FinalCTA = dynamic(() => import("@/components/cta/FinalCTA").then((m) => m.FinalCTA));
 import { Seo, softwareSchema } from "@/components/seo/Seo";
 import { site } from "@/lib/site";
@@ -13,6 +14,7 @@ function Home() {
       <Seo title="Aurlynn | AI Voice Agents for Business" description="AI voice agents that talk to customers, qualify leads, book appointments, answer enquiries and automate business workflows." path="/" schema={[softwareSchema(site.description)]} />
       <HeroSection />
       <IntegrationSection />
+      <LiveCallSection />
       <ProblemStatement />
       <WorkflowSection />
       <IndustryShowcase />
