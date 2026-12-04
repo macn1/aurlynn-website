@@ -45,21 +45,21 @@ export function StaggerItem({ children, className = "", as = "div" }) {
 export function TextReveal({ text, className = "", as: Tag = "h2", delay = 0 }) {
   const reduce = useReducedMotion();
   const lines = Array.isArray(text) ? text : String(text).split("|");
+  const MotionTag = motion[Tag] ?? motion.h2;
+  // The heading itself is observed: observing the inner span (translated out of its
+  // overflow-hidden mask) meant headings that wrap to two lines never appeared.
   return (
-    <Tag className={className}>
+    <MotionTag className={className} initial={reduce ? false : "hidden"} whileInView="show" viewport={{ once: true, margin: "-60px" }}>
       {lines.map((l, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
           <motion.span
             className="block"
-            initial={reduce ? false : { y: "105%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.85, delay: delay + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            variants={{ hidden: { y: "105%" }, show: { y: 0, transition: { duration: 0.85, delay: delay + i * 0.1, ease: [0.16, 1, 0.3, 1] } } }}
           >
             {l}
           </motion.span>
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   );
 }

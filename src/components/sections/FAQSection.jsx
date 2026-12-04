@@ -60,7 +60,7 @@ export function FAQSection({ items, title = "Questions, answered.", eyebrow = "F
           <SectionHead eyebrow={eyebrow} title={title} />
           {more && (
             <Link href="/faq" className="mt-6 inline-block text-sm underline decoration-accent underline-offset-4 hover:text-accent">
-              All 40 questions
+              All questions
             </Link>
           )}
         </div>

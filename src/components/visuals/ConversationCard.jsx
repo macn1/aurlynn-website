@@ -12,11 +12,17 @@ export function ConversationCard({ turns, title = "Live call", status = "Illustr
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const reduce = useReducedMotion();
-  const [shown, setShown] = useState(reduce ? turns.length : 0);
+  // Start at 0 on both server and client (reduced motion is only known in the browser);
+  // starting at turns.length with reduced motion caused a hydration mismatch (React #418).
+  const [shown, setShown] = useState(0);
   const [run, setRun] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (reduce) {
+      setShown(turns.length + 1);
+      return;
+    }
+    if (!inView) return;
     setShown(0);
     let n = 0;
     const t = setInterval(() => {
@@ -68,13 +74,12 @@ export function ConversationCard({ turns, title = "Live call", status = "Illustr
           </motion.li>
         )}
       </ol>
-      {!reduce && (
-        <div className={`flex justify-end border-t px-3 py-2 ${dark ? "border-white/10" : "border-border"}`}>
-          <button type="button" onClick={() => setRun((r) => r + 1)} className="mono inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-secondary hover:text-accent">
-            <RotateCcw size={11} aria-hidden /> Replay
-          </button>
-        </div>
-      )}
+      {/* hidden with CSS rather than by `reduce`, so server and client render the same markup */}
+      <div className={`flex justify-end border-t px-3 py-2 motion-reduce:hidden ${dark ? "border-white/10" : "border-border"}`}>
+        <button type="button" onClick={() => setRun((r) => r + 1)} className="mono inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-secondary hover:text-accent">
+          <RotateCcw size={11} aria-hidden /> Replay
+        </button>
+      </div>
     </div>
   );
 }

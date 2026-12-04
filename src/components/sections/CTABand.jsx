@@ -1,14 +1,18 @@
 "use client";
 import { Reveal, TextReveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Link } from "@/components/ui/Link";
 import { Waveform } from "@/components/visuals/Waveform";
 
-/** Closing call to action. Dark band with the brand's conversation → action line. */
+/**
+ * Closing call to action. Spec section 4: one headline, one button (Book a demo)
+ * and one text link to the pilot page. No second competing button.
+ */
 export function CTABand({
-  title = "What if every customer got an intelligent response?",
-  text = "Put AI to work on the conversations your business handles every day.",
-  primary = { label: "Build Your AI Agent", href: "/contact" },
-  secondary = { label: "Talk to an Expert", href: "/contact" },
+  title = "Hear what your phone line could sound like.",
+  text = "Book a demo, or start with a pilot on one use case, live in as little as 2 days.",
+  primary = { label: "Book a demo", href: "/book-demo" },
+  link = { label: "Learn about the pilot programme", href: "/pilot" },
 }) {
   return (
     <section aria-labelledby="final-cta" className="on-dark section-x relative overflow-hidden bg-dark py-[clamp(4rem,8vw,8rem)] text-white">
@@ -22,13 +26,15 @@ export function CTABand({
         <TextReveal as="h2" text={title} className="h-section" />
         <Reveal delay={0.15}>
           <p className="lead mx-auto mt-5 max-w-[48ch]">{text}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <Button href={primary.href} variant="light" arrow>
               {primary.label}
             </Button>
-            <Button href={secondary.href} variant="ghostDark">
-              {secondary.label}
-            </Button>
+            {link && (
+              <Link href={link.href} className="text-sm text-white/80 underline decoration-accent-light underline-offset-4 hover:text-white">
+                {link.label}
+              </Link>
+            )}
           </div>
         </Reveal>
       </div>

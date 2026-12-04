@@ -1,28 +1,24 @@
-// Source: brand document sections C and F.
+// Source: Website Content and Build Spec v1, section 6.5. Seven equal capability groups.
+// "CONFIRM" comments mark copy the spec tags [Confirm].
 export const capabilities = [
-  { id: "inbound", name: "Inbound Voice AI", short: "Answer incoming calls and enquiries instantly.", detail: "The agent picks up, works out why the person is calling and carries the conversation to the configured outcome, instead of sending callers through a menu.", example: [["caller", "Hi, I'm calling about the price of your premium plan."], ["agent", "Happy to help. Is this for a team, or for yourself?"]], stage: "Listen" },
-  { id: "outbound", name: "Outbound Voice AI", short: "Conduct permission-based outbound conversations.", detail: "Follow-ups, reminders, surveys and opted-in content promotion, run according to your consent and communication requirements.", example: [["agent", "Hello, this is Aurlynn calling on behalf of Northline about the demo you requested. Is now a good time?"], ["caller", "Yes, go ahead."]], stage: "Act" },
-  { id: "qualification", name: "Lead Qualification", short: "Ask qualification questions, understand intent and identify opportunities.", detail: "Your own qualification criteria, asked conversationally. Answers are captured as structured fields so sales starts further down the funnel.", example: [["agent", "What are you hoping to solve first?"], ["caller", "We miss a lot of calls after six."]], stage: "Understand" },
-  { id: "booking", name: "Appointment Booking", short: "Connect conversations with scheduling systems.", detail: "Collects preferences, checks availability through your scheduling workflow and confirms the booking, where the integration and permissions are available.", example: [["agent", "I have Thursday at 11:00 or Friday at 15:30."], ["caller", "Thursday works."]], stage: "Act" },
-  { id: "followup", name: "Follow-up Automation", short: "Continue conversations according to business-defined workflows.", detail: "Follow-ups run on your rules: who gets called, when, how many attempts and what happens with the answer.", example: [["agent", "Following up on your enquiry from Tuesday. Have you had a chance to decide?"], ["caller", "Still comparing, call me next week."]], stage: "Act" },
-  { id: "support", name: "Customer Support", short: "Answer common questions and handle repetitive requests.", detail: "Routine questions answered from business-approved information. Anything outside scope is routed to a person with context.", example: [["caller", "Can I change my delivery address?"], ["agent", "Yes. Let me confirm your order number first."]], stage: "Decide" },
-  { id: "data", name: "Data Collection", short: "Capture structured information during calls.", detail: "Names, contact details, requirements and preferences are captured and validated during the conversation, not typed up afterwards.", example: [["agent", "Can I confirm your email? That's priya at…"], ["caller", "Priya dot rao at example dot com."]], stage: "Understand" },
-  { id: "crm", name: "CRM Integration", short: "Update business records based on conversation outcomes.", detail: "Where a CRM integration or API is available, outcomes and captured fields are written to the right record.", example: [["agent", "Qualified, meeting booked for Thursday 11:00."], ["caller", "→ Opportunity updated"]], stage: "Act" },
-  { id: "handoff", name: "Human Handoff", short: "Transfer or escalate conversations when required.", detail: "Rules decide when a person steps in. The human receives the context so the caller does not repeat themselves.", example: [["caller", "I need to speak to someone about a contract change."], ["agent", "I'll bring in a specialist and pass on what you've told me."]], stage: "Escalate" },
-  { id: "multilingual", name: "Multilingual Conversations", short: "Support relevant multilingual customer experiences where configured and supported.", detail: "Voice experiences configured for the audiences and supported languages that matter to your business.", example: [["agent", "Would you prefer to continue in another language?"], ["caller", "Yes, please."]], stage: "Listen" },
-  { id: "analytics", name: "Analytics", short: "Analyze outcomes, trends, conversation patterns and operational insights.", detail: "See what conversations produced, what callers ask most and where workflows can improve.", example: [["agent", "Outcomes by workflow, reasons for calling, escalation rate."], ["caller", "→ Review and refine"]], stage: "Learn" },
-  { id: "workflow", name: "Workflow Automation", short: "Trigger actions in connected business systems.", detail: "A conversation outcome can become a trigger: create a record, schedule a visit, notify a team, start a follow-up.", example: [["agent", "Visit confirmed."], ["caller", "→ Record updated, reminder queued"]], stage: "Act" },
-  { id: "personalization", name: "Personalization", short: "Use approved context to make conversations relevant to the customer.", detail: "Approved customer and business context, within the data and permissions available, so the call does not start from zero.", example: [["agent", "Welcome back. Is this about the service booking from last week?"], ["caller", "Yes, I need to move it."]], stage: "Decide" },
+  { id: "understands", icon: "Languages", name: "Understands your customers", text: "English and 10 Indian languages. Follows mixed speech such as Hinglish and Tanglish. Detects the caller's language automatically, with no language menu." },
+  { id: "acts", icon: "CalendarCheck", name: "Gets things done on the call", text: "Qualifies leads, books appointments into your calendar, answers questions and updates your CRM before the call ends." },
+  { id: "approved", icon: "BookOpenCheck", name: "Answers only from what you approve", text: "Responds from your approved knowledge base, so it speaks the way your business does." },
+  // CONFIRM: a set of voices, or fully custom?
+  { id: "brand", icon: "AudioLines", name: "Sounds like your brand", text: "Choose a voice and persona that fit your business." },
+  { id: "handoff", icon: "UserRoundCheck", name: "Hands off cleanly", text: "When a person should take over, they do, with a full call summary so the customer never repeats themselves." },
+  // CONFIRM: which metrics the dashboard shows.
+  { id: "reports", icon: "FileText", name: "Reports on every call", text: "A call summary, the full transcript, the audio recording and structured fields written to your CRM, plus an analytics dashboard." },
+  { id: "reach", icon: "Smartphone", name: "Reaches customers where they are", text: "Inbound and outbound phone calls, and your own mobile app through the SDK." },
 ];
 
-export const model = ["Listen", "Understand", "Decide", "Act", "Escalate"];
-
-export const steps7 = [
-  { n: "01", name: "Define", text: "Start with the outcome. What should the agent accomplish?", detail: "A single business outcome: qualify inbound leads, book test drives, confirm appointments. Success criteria, rules and escalation conditions are written down first." },
-  { n: "02", name: "Connect", text: "Connect relevant systems, information sources, calendars, CRM data and workflows.", detail: "The agent is given the information it is allowed to use and the systems it is allowed to act in, through supported integrations, APIs and webhooks." },
-  { n: "03", name: "Converse", text: "The agent speaks with customers or prospects naturally.", detail: "Inbound calls are answered and permission-based outbound calls are made, in a natural spoken conversation shaped by your workflow." },
-  { n: "04", name: "Understand", text: "Aurlynn interprets intent, context, answers and required next steps.", detail: "What does the caller want? Which qualification answers did they give? What should happen next? Each is captured as structured data." },
-  { n: "05", name: "Act", text: "The agent performs the configured action.", detail: "Book, qualify, update a record, route, schedule a follow-up or trigger a workflow in a connected system." },
-  { n: "06", name: "Escalate", text: "Human intervention happens when the defined rules require it.", detail: "When judgment, expertise or an exception is needed, the conversation moves to the right person together with its context." },
-  { n: "07", name: "Learn", text: "Review conversation outcomes and improve workflows.", detail: "Outcomes and analytics show where the workflow works and where it should change. Refine the rules, questions and handoffs." },
+// The four steps of a call (spec sections 5.4 and 6.6).
+export const callSteps = [
+  { t: "A customer calls, or you call them.", d: "Aurlynn picks up instantly on your phone number or in your mobile app, at any hour. It can also follow up with people who've already enquired." },
+  { t: "It listens in their language.", d: "The agent understands natural speech in English and 10 Indian languages, including mid-sentence switches like Hinglish." },
+  { t: "It takes action while still on the call.", d: "Books the appointment, qualifies the lead, answers from your approved knowledge base and updates your CRM, calendar and tools before the call ends." },
+  { t: "It resolves, or brings in a person.", d: "If the conversation needs a human, a teammate takes over with a full summary, so the customer never has to repeat themselves." },
 ];
+
+// What every call leaves behind (spec sections 2, 5.4 and 8.2).
+export const afterCall = ["A call summary", "The full transcript", "The audio recording", "Structured fields in your CRM", "A view in the analytics dashboard"];

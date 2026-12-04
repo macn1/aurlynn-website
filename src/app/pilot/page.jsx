@@ -1,4 +1,4 @@
-import View from "@/views/B2B";
+import View from "@/views/Pilot";
 
 export default function Page() {
   return <View />;

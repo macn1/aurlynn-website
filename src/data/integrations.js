@@ -1,22 +1,13 @@
-// Source: brand document, homepage "Integrations". No specific platforms are confirmed yet:
-// add a platform to `confirmedPlatforms` only once it is actually live.
-export const confirmedPlatforms = [
-  // { name: "Example CRM", category: "crm", note: "What the integration does" },
+// Source: Website Content and Build Spec v1, sections 2, 5.7 and 6.7.
+// Neutral labels only: no "Connected" or "Connect" states, and no Slack unless it is live.
+export const platforms = ["Salesforce", "HubSpot", "Zoho CRM", "Google Calendar", "Outlook Calendar", "API and webhooks"];
+
+export const integrationGroups = [
+  // CONFIRM: whether it also reads records.
+  { id: "crm", name: "Salesforce, HubSpot and Zoho CRM", text: "Writes structured call details and outcomes to your records." },
+  { id: "calendars", name: "Google Calendar and Outlook Calendar", text: "Checks availability and books appointments." },
+  { id: "api", name: "API and webhooks", text: "Connects to any system that offers them, such as order, hospital, loan, dealer or property-management systems." },
 ];
 
-export const integrationCategories = [
-  { id: "crm", name: "CRM", text: "Update records and opportunities from conversation outcomes.", flow: "Qualified → create or update opportunity" },
-  { id: "calendars", name: "Calendars", text: "Check availability and book meetings, visits and appointments.", flow: "Slot chosen → booking confirmed" },
-  { id: "contact-centers", name: "Contact centers", text: "Hand conversations to live agents, with context.", flow: "Needs a person → transfer with summary" },
-  { id: "marketing", name: "Marketing automation", text: "Respond to campaign leads and feed outcomes back into journeys.", flow: "Campaign lead → call → status update" },
-  { id: "support", name: "Customer support", text: "Create or update tickets from support conversations.", flow: "Issue captured → ticket created" },
-  { id: "erp", name: "ERP", text: "Look up or update operational data where connected.", flow: "Order number → status returned" },
-  { id: "communication", name: "Communication platforms", text: "Send confirmations and notify teams after a call.", flow: "Booking made → confirmation sent" },
-  { id: "databases", name: "Databases", text: "Read approved data to personalise, and store captured information.", flow: "Caller identified → context loaded" },
-  { id: "apis", name: "APIs", text: "Connect systems that expose an API.", flow: "Outcome → API call" },
-  { id: "webhooks", name: "Webhooks", text: "Push conversation events to your own systems as they happen.", flow: "Event → your endpoint" },
-];
-
-export const integrationById = Object.fromEntries(integrationCategories.map((c) => [c.id, c]));
-// Aliases used by use-case data.
-integrationById["analytics"] = { id: "analytics", name: "Analytics", text: "Outcome data for review and reporting." };
+// What happens during a call (spec section 6.7).
+export const duringCall = ["The caller speaks", "Aurlynn checks the calendar", "Books the slot", "Writes fields to the CRM", "Sends the summary to your team"];

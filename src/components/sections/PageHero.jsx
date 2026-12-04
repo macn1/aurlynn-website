@@ -31,11 +31,13 @@ export function Breadcrumbs({ crumbs }) {
 /** Split hero on the homepage's blush gradient. `visual` sits on the right (below on mobile). */
 export function PageHero({ eyebrow, title, lead, primary, secondary, visual, crumbs, note }) {
   const reduce = useReducedMotion();
-  const a = (d) => (reduce ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] } });
+  // Same initial props on server and client: branching on `reduce` here made the hydrated
+  // props differ from the server HTML, so with reduced motion the title stayed at opacity 0.
+  const a = (d) => ({ initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: reduce ? { duration: 0 } : { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] } });
   return (
     <header className="hero-bg section-x relative overflow-hidden pb-[clamp(3rem,6vw,6rem)] pt-[calc(var(--nav-h)+clamp(2rem,4.5vw,4.5rem))]">
       <div className={`grid items-center gap-[clamp(2rem,4vw,4rem)] ${visual ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
-        <div>
+        <div className="min-w-0">
           <motion.div {...a(0)}>
             <Breadcrumbs crumbs={crumbs} />
             {eyebrow && <p className="hero-eyebrow mb-5">{eyebrow}</p>}
@@ -67,7 +69,7 @@ export function PageHero({ eyebrow, title, lead, primary, secondary, visual, cru
           )}
         </div>
         {visual && (
-          <motion.div {...(reduce ? {} : { initial: { opacity: 0, y: 30, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] } })}>
+          <motion.div className="min-w-0" initial={{ opacity: 0, y: 30, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={reduce ? { duration: 0 } : { duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
             {visual}
           </motion.div>
         )}
